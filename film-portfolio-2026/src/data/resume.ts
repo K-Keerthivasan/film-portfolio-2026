@@ -127,7 +127,7 @@ export const resume: ResumeData = {
       year: "2020 - 2022",
       description:
         "Retention-focused edits, branded thumbnails, and analytics-driven iteration.",
-      tags: ["YouTube Studio", "Photoshop", "SEO"],
+      tags: ["YouTube Studio", "Photoshop"],
       href: "https://k2digitalmedia.ca/",
     },
   ],

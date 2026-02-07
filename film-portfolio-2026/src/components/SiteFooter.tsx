@@ -1,5 +1,12 @@
 import Link from "next/link";
+import { Instagram, Video, Youtube } from "lucide-react";
 import { resume } from "@/data/resume";
+
+const socials = [
+  { href: resume.links.vimeo, label: "Vimeo", Icon: Video },
+  { href: resume.links.youtube, label: "YouTube", Icon: Youtube },
+  { href: resume.links.instagram, label: "Instagram", Icon: Instagram },
+];
 
 export default function SiteFooter() {
   return (
@@ -13,17 +20,10 @@ export default function SiteFooter() {
           <p className="footer-tagline">
             Cinematic edits, VFX polish, and story-driven reels.
           </p>
-          <div className="footer-actions">
-            <a className="footer-button" href={`mailto:${resume.contact.email}`}>
-              {resume.contact.email}
-            </a>
-            <a
-              className="footer-button ghost"
-              href={resume.links.vimeo}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Watch Reel
+          <div className="footer-links">
+            <a href={`mailto:${resume.contact.email}`}>{resume.contact.email}</a>
+            <a href={resume.links.website} target="_blank" rel="noreferrer">
+              {resume.links.website}
             </a>
           </div>
         </div>
@@ -43,16 +43,19 @@ export default function SiteFooter() {
           </div>
           <div className="footer-col">
             <p className="footer-label">Follow</p>
-            <div className="footer-links">
-              <a href={resume.links.vimeo} target="_blank" rel="noreferrer">
-                Vimeo
-              </a>
-              <a href={resume.links.youtube} target="_blank" rel="noreferrer">
-                YouTube
-              </a>
-              <a href={resume.links.instagram} target="_blank" rel="noreferrer">
-                Instagram
-              </a>
+            <div className="footer-links footer-socials">
+              {socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="footer-social"
+                >
+                  <social.Icon className="icon icon-sm" aria-hidden="true" />
+                  <span>{social.label}</span>
+                </a>
+              ))}
             </div>
           </div>
         </div>

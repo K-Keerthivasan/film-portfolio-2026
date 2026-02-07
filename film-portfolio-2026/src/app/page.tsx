@@ -114,32 +114,6 @@ export default function Home() {
           </section>
 
           <section className="section-block animate-in">
-            <div className="section-heading">
-              <p className="eyebrow">Featured Work</p>
-              <h2 className="section-title">Selected launches and storytelling.</h2>
-            </div>
-            <div className="project-grid">
-              {resume.projects.map((project) => (
-                <a
-                  key={project.name}
-                  className="project-card"
-                  href={project.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <div className="project-card-top">
-                    <span className="project-year">{project.year}</span>
-                    <ArrowUpRight className="icon icon-sm" aria-hidden="true" />
-                  </div>
-                  <h3>{project.name}</h3>
-                  <p>{project.description}</p>
-                  <BadgeRow items={project.tags} variant="secondary" />
-                </a>
-              ))}
-            </div>
-          </section>
-
-          <section className="section-block animate-in">
             <div className="section-heading split">
               <div>
                 <p className="eyebrow">Capabilities</p>
@@ -166,17 +140,30 @@ export default function Home() {
           <section className="section-block animate-in">
             <div className="section-heading split">
               <div>
-                <p className="eyebrow">Toolbox</p>
-                <h2 className="section-title">Editing + VFX stack.</h2>
+                <h2 className="section-title">K2 Digital Media</h2>
               </div>
               <p className="section-note">
-                Premiere, Resolve, After Effects, and a flexible workflow for
-                teams that ship fast.
+                Check out my main company website for the latest work, services,
+                and updates.
               </p>
             </div>
-            <div className="toolbox">
-              <BadgeRow items={resume.skills.primary} />
-              <BadgeRow items={resume.skills.secondary} variant="secondary" />
+            <div className="cta-card">
+              <div>
+                <p className="cta-title">Explore the full studio portfolio.</p>
+                <p className="cta-note">
+                  Campaigns, reels, and production services built for brands and
+                  creators.
+                </p>
+              </div>
+              <a
+                className="button primary"
+                href={resume.links.website}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Check out my main company website
+                <ArrowUpRight className="icon icon-sm" aria-hidden="true" />
+              </a>
             </div>
           </section>
 

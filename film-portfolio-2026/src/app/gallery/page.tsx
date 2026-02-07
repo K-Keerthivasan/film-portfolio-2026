@@ -1,8 +1,9 @@
-"use client";
+﻿"use client";
 import { useMemo, useState } from "react";
 import ScrollAnimator from "@/components/ScrollAnimator";
 import { galleryItems } from "@/data/gallery";
-import { Film, Layers, Sparkles, Wand2 } from "lucide-react";
+import { resume } from "@/data/resume";
+import { ArrowUpRight, Film, Layers, Sparkles, Wand2 } from "lucide-react";
 
 export default function GalleryPage() {
   const [activeItem, setActiveItem] = useState<
@@ -79,7 +80,7 @@ export default function GalleryPage() {
           <p className="eyebrow">Gallery</p>
           <h1 className="page-title">Films, previz, and VFX studies.</h1>
           <p className="page-summary">
-            All entries below are YouTube videos. Links will be updated soon —
+            All entries below are YouTube videos. Links will be updated soon --
             placeholders are shown for now.
           </p>
           <div className="filter-row">
@@ -235,6 +236,36 @@ export default function GalleryPage() {
             </div>
           )}
         </section>
+
+        <section className="section-block animate-in">
+          <div className="section-heading split">
+            <div>
+              <h2 className="section-title">K2 Digital Media</h2>
+            </div>
+            <p className="section-note">
+              Check out my main company website for the latest work, services,
+              and updates.
+            </p>
+          </div>
+          <div className="cta-card">
+            <div>
+              <p className="cta-title">Explore the full studio portfolio.</p>
+              <p className="cta-note">
+                Campaigns, reels, and production services built for brands and
+                creators.
+              </p>
+            </div>
+            <a
+              className="button primary"
+              href={resume.links.website}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Check out my main company website
+              <ArrowUpRight className="icon icon-sm" aria-hidden="true" />
+            </a>
+          </div>
+        </section>
       </main>
     </ScrollAnimator>
 
@@ -275,3 +306,4 @@ export default function GalleryPage() {
     </div>
   );
 }
+

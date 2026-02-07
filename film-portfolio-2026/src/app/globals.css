@@ -679,6 +679,29 @@ button:focus-visible {
   line-height: 1.7;
 }
 
+.cta-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: linear-gradient(120deg, rgba(216, 74, 74, 0.12), rgba(255, 255, 255, 0.02));
+  box-shadow: var(--shadow);
+}
+
+.cta-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.cta-note {
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 520px;
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -1299,12 +1322,13 @@ button:focus-visible {
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.03);
-  padding: 14px;
+  padding: 18px;
   display: grid;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
   font-weight: 600;
   position: relative;
+  text-align: center;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
@@ -1329,21 +1353,21 @@ button:focus-visible {
 }
 
 .tool-svg {
-  width: 26px;
-  height: 26px;
+  width: 34px;
+  height: 34px;
   fill: currentColor;
   filter: brightness(1.35) saturate(1.5) drop-shadow(0 0 6px rgba(216, 74, 74, 0.45));
 }
 
 .tool-react-icon {
-  width: 26px;
-  height: 26px;
+  width: 34px;
+  height: 34px;
   filter: brightness(1.35) saturate(1.5) drop-shadow(0 0 6px rgba(216, 74, 74, 0.45));
 }
 
 .tool-img {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
   filter: brightness(1.35) saturate(1.5) drop-shadow(0 0 6px rgba(216, 74, 74, 0.45));
 }
@@ -1749,6 +1773,18 @@ button:focus-visible {
   color: inherit;
 }
 
+.footer-socials {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .footer-copy {
   grid-column: span 2;
   font-size: 12px;
@@ -1781,6 +1817,11 @@ button:focus-visible {
 
   .section-heading.split {
     grid-template-columns: 1fr;
+  }
+
+  .cta-card {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .hero-stat-grid {

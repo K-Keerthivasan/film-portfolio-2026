@@ -235,8 +235,35 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
-        </main>
-      </ScrollAnimator>
-    </div>
-  );
+
+        <section className="section-block animate-in contact-block">
+          <div className="section-heading">
+            <p className="eyebrow">Contact</p>
+            <h2 className="section-title">Let’s work together.</h2>
+          </div>
+          <div className="contact-card">
+            <div className="contact-row">
+              <span>Email</span>
+              <a href={`mailto:${resume.contact.email}`}>{resume.contact.email}</a>
+            </div>
+            <div className="contact-row">
+              <span>Main Company</span>
+              <a
+                href={resume.links.website}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Check out my main company website
+              </a>
+            </div>
+            <div className="contact-row">
+              <span>Location</span>
+              <span>{resume.contact.location}</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </ScrollAnimator>
+  </div>
+);
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bebas_Neue, Manrope } from "next/font/google";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
+import { resume } from "@/data/resume";
 
 const siteUrl = "https://film.kkvasan.ca";
 const siteName = "Film Portfolio";
@@ -22,6 +23,9 @@ const bebasNeue = Bebas_Neue({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  icons: {
+    icon: "/logo.svg",
+  },
   title: {
     default: siteName,
     template: `%s | ${siteName}`,
@@ -29,6 +33,28 @@ export const metadata: Metadata = {
   description: siteDescription,
   alternates: {
     canonical: siteUrl,
+  },
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    title: siteName,
+    description: siteDescription,
+    siteName,
+    locale: "en_US",
+    images: [
+      {
+        url: "/og/film-portfolio-og.svg",
+        width: 1200,
+        height: 630,
+        alt: "Film Portfolio by Keerthivasan",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteName,
+    description: siteDescription,
+    images: ["/og/film-portfolio-og.svg"],
   },
   keywords: [
     "Filmmaker",
@@ -42,19 +68,6 @@ export const metadata: Metadata = {
   authors: [{ name: "Keerthivasan" }],
   creator: "Keerthivasan",
   publisher: siteName,
-  openGraph: {
-    type: "website",
-    url: siteUrl,
-    title: siteName,
-    description: siteDescription,
-    siteName,
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary",
-    title: siteName,
-    description: siteDescription,
-  },
   robots: {
     index: true,
     follow: true,
@@ -66,6 +79,35 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: siteName,
+      url: siteUrl,
+      description: siteDescription,
+      publisher: {
+        "@type": "Person",
+        name: resume.name,
+      },
+    },
+    {
+      "@type": "Person",
+      name: resume.name,
+      jobTitle: resume.title,
+      url: siteUrl,
+      sameAs: [
+        resume.links.vimeo,
+        resume.links.youtube,
+        resume.links.instagram,
+        resume.links.linkedin,
+        resume.links.website,
+      ],
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -81,6 +123,10 @@ export default function RootLayout({
         ))}
       </head>
       <body className={`${manrope.variable} ${bebasNeue.variable}`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <AppShell>{children}</AppShell>
       </body>
     </html>
