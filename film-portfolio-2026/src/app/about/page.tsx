@@ -1,70 +1,76 @@
+import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 import ScrollAnimator from "@/components/ScrollAnimator";
 import ExperienceRoadmap from "@/components/ExperienceRoadmap";
 import AboutBento from "@/components/AboutBento";
 import GearRack from "@/components/GearRack";
 import { resume } from "@/data/resume";
 import {
-  BarChart3,
-  Bot,
-  Clapperboard,
   Film,
-  Image,
-  Layers,
-  Megaphone,
-  Mic2,
-  Network,
-  Palette,
-  PenTool,
   Scissors,
-  Target,
   Circle,
+  Atom,
+  Bot,
 } from "lucide-react";
 import {
-  siBlender,
-  siDavinciresolve,
-  siGoogleads,
-  siMeta,
-  siN8n,
-  siNuke,
-  siUnrealengine,
-  siYoutubestudio,
-} from "simple-icons";
-import { deviconMap } from "@/data/deviconMap";
-
-type SimpleIcon = {
-  title: string;
-  path: string;
-  hex: string;
-};
+  SiAdobepremierepro,
+  SiDavinciresolve,
+  SiAdobeaftereffects,
+  SiBlender,
+  SiUnrealengine,
+  SiAdobephotoshop,
+  SiAdobeillustrator,
+  SiCanva,
+  SiAdobeaudition,
+  SiYoutube,
+  SiMeta,
+  SiGoogleads,
+  SiN8N,
+  SiOpenai,
+  SiGoogle,
+} from "react-icons/si";
+import { FaRadiation } from "react-icons/fa";
 
 type IconType = React.ComponentType<{
   className?: string;
   "aria-hidden"?: boolean;
+  style?: CSSProperties;
 }>;
 
-const simpleIconMap: Record<string, SimpleIcon> = {
-  "DaVinci Resolve": siDavinciresolve,
-  Blender: siBlender,
-  Nuke: siNuke,
-  "Unreal Engine": siUnrealengine,
-  "YouTube Studio Analytics": siYoutubestudio,
-  "Meta Ads": siMeta,
-  "Google Ads": siGoogleads,
-  n8n: siN8n,
+type ToolIconMeta = {
+  Icon: IconType;
+  color?: string;
+  hasGlow?: boolean;
 };
 
-const toolIconMap: Record<string, IconType> = {
-  Canva: Palette,
-  "Adobe Audition": Mic2,
-  "YouTube Studio Analytics": BarChart3,
-  "Meta Ads": Megaphone,
-  "Google Ads": Target,
-  n8n: Network,
-  "GPT-assisted scripting": Bot,
-  "Adobe Premiere Pro": Clapperboard,
-  "After Effects": Layers,
-  Photoshop: Image,
-  Illustrator: PenTool,
+const toolIconMap: Record<string, ToolIconMeta> = {
+  "Adobe Premiere Pro": { Icon: SiAdobepremierepro, color: "#9999FF" },
+  "DaVinci Resolve": { Icon: SiDavinciresolve, color: "#F1F1F1" },
+  "After Effects": { Icon: SiAdobeaftereffects, color: "#9999FF" },
+  Nuke: { Icon: FaRadiation, color: "#F4D03F" },
+  Blender: { Icon: SiBlender, color: "#E87D0D" },
+  "Unreal Engine": { Icon: SiUnrealengine, color: "#FFFFFF" },
+  Photoshop: { Icon: SiAdobephotoshop, color: "#31A8FF" },
+  Illustrator: { Icon: SiAdobeillustrator, color: "#FF9A00" },
+  Canva: { Icon: SiCanva, color: "#00C4CC" },
+  "Adobe Audition": { Icon: SiAdobeaudition, color: "#9999FF" },
+  "YouTube Studio Analytics": { Icon: SiYoutube, color: "#FF0000" },
+  "Meta Ads": { Icon: SiMeta, color: "#046AFE" },
+  "Google Ads": { Icon: SiGoogleads, color: "#4285F4" },
+  n8n: { Icon: SiN8N, color: "#FF6584" },
+  ChatGPT: { Icon: SiOpenai, color: "#74AA9C", hasGlow: true },
+  Gemini: { Icon: SiGoogle, color: "#8E75B2", hasGlow: true },
+  "Higgs Field": { Icon: Atom, color: "#FFFFFF", hasGlow: true },
+  "GPT-assisted scripting": { Icon: Bot, color: "#FFFFFF" },
+};
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "About the filmmaker and VFX artist: experience, skills, and creative focus.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 export default function AboutPage() {
@@ -126,37 +132,25 @@ export default function AboutPage() {
               <p className="tool-group-title">Software</p>
               <div className="tool-grid">
                 {softwareTools.map((tool) => {
-                  const simpleIcon = simpleIconMap[tool];
-                  const Icon =
-                    toolIconMap[tool] ?? (Circle as React.ElementType);
-                  const FallbackIcon =
-                    toolIconMap[tool] ?? (Circle as IconType);
+                  const toolMeta = toolIconMap[tool];
+                  const Icon = toolMeta?.Icon ?? (Circle as IconType);
 
                   return (
                     <div key={tool} className="tool-card">
+                      {toolMeta?.hasGlow && (
+                        <span className="tool-glow" aria-hidden="true">
+                          <span className="tool-glow-pulse" />
+                          <span className="tool-glow-dot" />
+                        </span>
+                      )}
                       <div className="tool-icon">
-                        {deviconMap[tool] ? (
-                          <img
-                            className="tool-img"
-                            src={deviconMap[tool]}
-                            alt={tool}
-                            loading="lazy"
-                          />
-                        ) : simpleIcon ? (
-                          <svg
-                            className="tool-svg"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                            style={{ color: `#${simpleIcon.hex}` }}
-                          >
-                            <path d={simpleIcon.path} />
-                          </svg>
-                        ) : (
-                          <FallbackIcon
-                            className="icon icon-sm"
-                            aria-hidden
-                          />
-                        )}
+                        <Icon
+                          className="tool-react-icon"
+                          aria-hidden
+                          style={
+                            toolMeta?.color ? { color: toolMeta.color } : undefined
+                          }
+                        />
                       </div>
                       <span>{tool}</span>
                     </div>
@@ -168,34 +162,24 @@ export default function AboutPage() {
               <p className="tool-group-title">AI</p>
               <div className="tool-grid">
                 {aiTools.map((tool) => {
-                  const simpleIcon = simpleIconMap[tool];
-                  const FallbackIcon =
-                    toolIconMap[tool] ?? (Circle as IconType);
+                  const toolMeta = toolIconMap[tool];
+                  const Icon = toolMeta?.Icon ?? (Circle as IconType);
                   return (
                     <div key={tool} className="tool-card">
+                      {toolMeta?.hasGlow && (
+                        <span className="tool-glow" aria-hidden="true">
+                          <span className="tool-glow-pulse" />
+                          <span className="tool-glow-dot" />
+                        </span>
+                      )}
                       <div className="tool-icon">
-                        {deviconMap[tool] ? (
-                          <img
-                            className="tool-img"
-                            src={deviconMap[tool]}
-                            alt={tool}
-                            loading="lazy"
-                          />
-                        ) : simpleIcon ? (
-                          <svg
-                            className="tool-svg"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                            style={{ color: `#${simpleIcon.hex}` }}
-                          >
-                            <path d={simpleIcon.path} />
-                          </svg>
-                        ) : (
-                          <FallbackIcon
-                            className="icon icon-sm"
-                            aria-hidden
-                          />
-                        )}
+                        <Icon
+                          className="tool-react-icon"
+                          aria-hidden
+                          style={
+                            toolMeta?.color ? { color: toolMeta.color } : undefined
+                          }
+                        />
                       </div>
                       <span>{tool}</span>
                     </div>

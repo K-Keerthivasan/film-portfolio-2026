@@ -9,8 +9,10 @@ import {
   Wand2,
 } from "lucide-react";
 import BadgeRow from "@/components/BadgeRow";
+import ReelHeroVideoSection from "@/components/ReelHeroVideoSection";
 import ScrollAnimator from "@/components/ScrollAnimator";
 import { resume } from "@/data/resume";
+import type { Metadata } from "next";
 
 const capabilities = [
   {
@@ -39,40 +41,25 @@ const capabilities = [
   },
 ];
 
+export const metadata: Metadata = {
+  title: "Home",
+  description:
+    "Demo reel, featured projects, and editing + VFX capabilities by Keerthivasan.",
+  alternates: {
+    canonical: "/",
+  },
+};
+
 export default function Home() {
   return (
     <div className="page home-page">
       <ScrollAnimator>
         <main className="home">
-          <section className="reel-hero" id="home">
-            <div className="reel-stage">
-              <iframe
-                className="reel-iframe"
-                src="https://player.vimeo.com/video/1160570144?autoplay=1&loop=1&muted=1&autopause=0&background=1&title=0&byline=0&portrait=0"
-                allow="autoplay"
-                allowFullScreen
-                title="Demo Reel"
-              />
-              <div className="reel-overlay reel-overlay-panel">
-                <p className="reel-title">Demo Reel</p>
-                <p className="reel-meta">Editing / VFX / Motion</p>
-                <div className="button-row">
-                  <a
-                    className="button primary play-button"
-                    href={resume.links.vimeo}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <Clapperboard className="icon icon-sm" aria-hidden="true" />
-                    Play Demo Reel
-                    <span className="play-circle" aria-hidden="true">
-                      <span className="play-triangle" />
-                    </span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </section>
+          <ReelHeroVideoSection
+            videoSrc="https://player.vimeo.com/video/1160570144?autoplay=1&loop=1&muted=1&autopause=0&background=1&title=0&byline=0&portrait=0"
+            videoHref={resume.links.vimeo}
+            title="Demo Reel"
+          />
 
           <section className="hero animate-in">
             <div className="hero-left">
@@ -83,6 +70,18 @@ export default function Home() {
               </h1>
               <p className="hero-summary">{resume.summary}</p>
               <div className="button-row">
+                <a
+                  className="button primary play-button"
+                  href={resume.links.vimeo}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Clapperboard className="icon icon-sm" aria-hidden="true" />
+                  Play Demo Reel
+                  <span className="play-circle" aria-hidden="true">
+                    <span className="play-triangle" />
+                  </span>
+                </a>
                 <Link className="button ghost" href="/about">
                   About + Resume
                   <ArrowUpRight className="icon icon-sm" aria-hidden="true" />
@@ -96,14 +95,14 @@ export default function Home() {
             </div>
             <div className="hero-right">
               <div className="hero-stat-grid">
-                <div className="stat-card">
+                <div className="stat-card glass-panel">
                   <Sparkles className="icon icon-sm" aria-hidden="true" />
                   <div>
                     <p className="stat-label">Focus</p>
                     <p className="stat-value">Retention-first edits</p>
                   </div>
                 </div>
-                <div className="stat-card">
+                <div className="stat-card glass-panel">
                   <Clapperboard className="icon icon-sm" aria-hidden="true" />
                   <div>
                     <p className="stat-label">Specialty</p>

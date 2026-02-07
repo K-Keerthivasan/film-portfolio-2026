@@ -1,5 +1,4 @@
 "use client";
-
 import { useMemo, useState } from "react";
 import ScrollAnimator from "@/components/ScrollAnimator";
 import { galleryItems } from "@/data/gallery";
@@ -10,6 +9,51 @@ export default function GalleryPage() {
     (typeof galleryItems)[number] | null
   >(null);
   const [activeFilter, setActiveFilter] = useState("All");
+  const getYouTubeId = (url?: string) => {
+    if (!url) return null;
+    try {
+      const parsed = new URL(url);
+      if (parsed.hostname.includes("youtu.be")) {
+        const id = parsed.pathname.replace("/", "");
+        return id || null;
+      }
+      if (parsed.hostname.includes("youtube.com")) {
+        if (parsed.pathname.startsWith("/embed/")) {
+          return parsed.pathname.split("/embed/")[1] || null;
+        }
+        if (parsed.pathname.startsWith("/shorts/")) {
+          return parsed.pathname.split("/shorts/")[1] || null;
+        }
+        return parsed.searchParams.get("v");
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  };
+
+  const getEmbedUrl = (url?: string, opts?: { autoplay?: boolean; muted?: boolean }) => {
+    if (!url) return null;
+    const id = getYouTubeId(url);
+    if (!id) return null;
+    const params = new URLSearchParams();
+    params.set("playsinline", "1");
+    params.set("rel", "0");
+    params.set("modestbranding", "1");
+    if (opts?.autoplay) params.set("autoplay", "1");
+    if (opts?.muted) params.set("mute", "1");
+    if (opts?.autoplay) {
+      params.set("loop", "1");
+      params.set("playlist", id);
+      params.set("controls", "0");
+    }
+    return `https://www.youtube.com/embed/${id}?${params.toString()}`;
+  };
+
+  const getThumbnailUrl = (url?: string) => {
+    const id = getYouTubeId(url);
+    return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
+  };
 
   const categories = [
     "All",
@@ -87,12 +131,37 @@ export default function GalleryPage() {
                           type="button"
                           className="gallery-card"
                           onClick={() => setActiveItem(item)}
+                          disabled={!item.url}
                         >
                           <div
                             className="gallery-preview"
                             style={{ backgroundColor: item.hue }}
                           >
-                            <span>{item.type}</span>
+                            {item.url ? (
+                              <>
+                                <img
+                                  className="gallery-thumb"
+                                  src={getThumbnailUrl(item.url) ?? undefined}
+                                  alt={`${item.title} preview`}
+                                  loading="lazy"
+                                />
+                                <iframe
+                                  className="gallery-hover"
+                                  src={
+                                    getEmbedUrl(item.url, {
+                                      autoplay: true,
+                                      muted: true,
+                                    }) ?? undefined
+                                  }
+                                  title={`${item.title} preview`}
+                                  allow="autoplay; encrypted-media; picture-in-picture"
+                                  aria-hidden="true"
+                                  tabIndex={-1}
+                                />
+                              </>
+                            ) : (
+                              <span>{item.type}</span>
+                            )}
                           </div>
                           <div className="gallery-body">
                             <div className="gallery-meta">
@@ -102,7 +171,7 @@ export default function GalleryPage() {
                             <h3>{item.title}</h3>
                             <p>{item.caption}</p>
                             <span className="gallery-placeholder">
-                              Click to play (placeholder until links are added)
+                              {item.url ? "Click to play" : "Link coming soon"}
                             </span>
                           </div>
                         </button>
@@ -118,12 +187,37 @@ export default function GalleryPage() {
                   type="button"
                   className="gallery-card"
                   onClick={() => setActiveItem(item)}
+                  disabled={!item.url}
                 >
                   <div
                     className="gallery-preview"
                     style={{ backgroundColor: item.hue }}
                   >
-                    <span>{item.type}</span>
+                    {item.url ? (
+                      <>
+                        <img
+                          className="gallery-thumb"
+                          src={getThumbnailUrl(item.url) ?? undefined}
+                          alt={`${item.title} preview`}
+                          loading="lazy"
+                        />
+                        <iframe
+                          className="gallery-hover"
+                          src={
+                            getEmbedUrl(item.url, {
+                              autoplay: true,
+                              muted: true,
+                            }) ?? undefined
+                          }
+                          title={`${item.title} preview`}
+                          allow="autoplay; encrypted-media; picture-in-picture"
+                          aria-hidden="true"
+                          tabIndex={-1}
+                        />
+                      </>
+                    ) : (
+                      <span>{item.type}</span>
+                    )}
                   </div>
                   <div className="gallery-body">
                     <div className="gallery-meta">
@@ -133,7 +227,7 @@ export default function GalleryPage() {
                     <h3>{item.title}</h3>
                     <p>{item.caption}</p>
                     <span className="gallery-placeholder">
-                      Click to play (placeholder until links are added)
+                      {item.url ? "Click to play" : "Link coming soon"}
                     </span>
                   </div>
                 </button>
@@ -145,7 +239,12 @@ export default function GalleryPage() {
     </ScrollAnimator>
 
       {activeItem ? (
-        <div className="gallery-modal" role="dialog" aria-modal="true">
+        <div
+          className="gallery-modal"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setActiveItem(null)}
+        >
           <button
             type="button"
             className="gallery-modal-close"
@@ -154,10 +253,13 @@ export default function GalleryPage() {
           >
             Close
           </button>
-          <div className="gallery-modal-frame">
-            {activeItem.url ? (
+          <div
+            className="gallery-modal-frame"
+            onClick={(event) => event.stopPropagation()}
+          >
+            {activeItem.url && getEmbedUrl(activeItem.url) ? (
               <iframe
-                src={activeItem.url}
+                src={getEmbedUrl(activeItem.url) ?? undefined}
                 title={activeItem.title}
                 allow="autoplay; fullscreen; picture-in-picture"
                 allowFullScreen

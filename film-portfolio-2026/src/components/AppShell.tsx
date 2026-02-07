@@ -6,6 +6,7 @@ import { resume } from "@/data/resume";
 import LenisProvider from "@/components/LenisProvider";
 import PageTransition from "@/components/PageTransition";
 import UltimateLavaBackground from "@/components/UltimateLavaBackground";
+import SiteFooter from "@/components/SiteFooter";
 
 type AppShellProps = {
   children: ReactNode;
@@ -16,7 +17,10 @@ export default function AppShell({ children }: AppShellProps) {
     <LenisProvider>
       <UltimateLavaBackground />
       <StickyNav brand={resume.name} />
-      <PageTransition>{children}</PageTransition>
+      <div className="app-shell">
+        <PageTransition>{children}</PageTransition>
+        <SiteFooter />
+      </div>
     </LenisProvider>
   );
 }
