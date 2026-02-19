@@ -6,8 +6,6 @@ import AboutBento from "@/components/AboutBento";
 import GearRack from "@/components/GearRack";
 import { resume } from "@/data/resume";
 import {
-  Film,
-  Scissors,
   Circle,
   Atom,
   Bot,
@@ -111,12 +109,12 @@ export default function AboutPage() {
 
           <section className="section-block animate-in">
             <div className="section-heading">
-              <p className="eyebrow">Intro</p>
-              <h2 className="section-title">Intro video coming soon.</h2>
+              {/* <p className="eyebrow">Intro</p> */}
+              {/* <h2 className="section-title">Intro video coming soon.</h2> */}
             </div>
-            <div className="intro-video-card">
+            {/* <div className="intro-video-card">
               <span>Intro Video Placeholder</span>
-            </div>
+            </div> */}
           </section>
 
           <section className="section-block animate-in experience-section">
@@ -205,10 +203,10 @@ export default function AboutPage() {
 
         <section className="section-block animate-in">
           <div className="section-heading">
-            <p className="eyebrow">Editing</p>
-            <h2 className="section-title">Short-form + long-form edits.</h2>
+            {/* <p className="eyebrow">Editing</p> */}
+            {/* <h2 className="section-title">Short-form + long-form edits.</h2> */}
           </div>
-          <div className="editing-grid">
+          {/* <div className="editing-grid">
             <div className="editing-card">
               <div className="editing-preview">
                 <span>Short-Form Preview</span>
@@ -233,7 +231,7 @@ export default function AboutPage() {
                 </div>
               </div>
             </div>
-          </div>
+          </div> */}
         </section>
 
         <section className="section-block animate-in contact-block">

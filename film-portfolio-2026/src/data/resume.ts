@@ -54,8 +54,8 @@ export const resume: ResumeData = {
     website: "https://k2digitalmedia.ca/",
     github: "https://k2digitalmedia.ca/",
     linkedin: "https://linkedin.com/in/kkvasan/",
-    instagram: "https://instagram.com/kkvasan99",
-    youtube: "https://www.youtube.com/@kkvasan",
+    instagram: "https://www.instagram.com/kkvasan_/",
+    youtube: "https://www.youtube.com/@JKR-Film",
     vimeo: "https://vimeo.com/1160570144?share=copy&fl=sv&fe=ci",
   },
   highlights: [
