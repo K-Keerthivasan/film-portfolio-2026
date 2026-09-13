@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import ScrollAnimator from "@/components/ScrollAnimator";
 import ExperienceRoadmap from "@/components/ExperienceRoadmap";
 import AboutBento from "@/components/AboutBento";
+import AboutPortrait from "@/components/AboutPortrait";
 import GearRack from "@/components/GearRack";
 import { resume } from "@/data/resume";
 import {
@@ -62,10 +63,19 @@ const toolIconMap: Record<string, ToolIconMeta> = {
   "GPT-assisted scripting": { Icon: Bot, color: "#FFFFFF" },
 };
 
+const roleSummary = [
+  { label: "Social Media Manager", note: "Strategy, calendar, publishing, reporting" },
+  { label: "Content Creator", note: "Concepts, filming, and the whole shoot day" },
+  { label: "Video Editor", note: "Short-form hooks and long-form story cuts" },
+  { label: "VFX Artist", note: "Tracking, roto, cleanup, CG integration" },
+  { label: "Game & Real-Time Artist", note: "Unreal and Blender, previz to render" },
+  { label: "Automation Builder", note: "n8n and AI pipelines for content ops" },
+];
+
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About the filmmaker and VFX artist: experience, skills, and creative focus.",
+    "Social media manager, content creator, editor, VFX artist, and game artist: experience, tools, and how I work.",
   alternates: {
     canonical: "/about",
   },
@@ -95,7 +105,44 @@ export default function AboutPage() {
           <section className="section-block animate-in">
             <p className="eyebrow">About</p>
             <h1 className="page-title">About Me</h1>
-            <p className="page-summary">{resume.summary}</p>
+
+            <div className="about-intro">
+              <AboutPortrait
+                src="/images/about-portrait.jpg"
+                alt="Keerthivasan, social media manager, editor, and VFX artist"
+                caption="Keerthi - on set and in the timeline."
+                tag={resume.contact.location}
+              />
+
+              <div className="about-intro-copy">
+                <p className="page-summary">{resume.summary}</p>
+                <p className="about-paragraph">
+                  I did not pick one lane because the work never stayed in one.
+                  Running a page means planning the content, filming it, cutting
+                  it, designing the thumbnail, and reading the analytics on
+                  Monday. Wanting the shots to look better pushed me into VFX and
+                  compositing. Wanting to build environments instead of just
+                  fixing them pushed me into Unreal and Blender. Wanting the
+                  calendar to hold without me babysitting it pushed me into
+                  building automation tools.
+                </p>
+                <p className="about-paragraph">
+                  So the short version: I manage social pages, create and edit
+                  the content on them, composite the VFX, build the real-time and
+                  game art, and write the tooling that ships it all on schedule.
+                </p>
+
+                <div className="about-role-list">
+                  {roleSummary.map((role) => (
+                    <div key={role.label} className="about-role">
+                      <span className="about-role-label">{role.label}</span>
+                      <span className="about-role-note">{role.note}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             <AboutBento />
           </section>
 

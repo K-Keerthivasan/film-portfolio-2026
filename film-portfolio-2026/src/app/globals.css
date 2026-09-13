@@ -124,7 +124,8 @@ button:focus-visible {
 
 .home,
 .about,
-.gallery {
+.gallery,
+.projects {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
@@ -702,38 +703,432 @@ button:focus-visible {
   max-width: 520px;
 }
 
-.project-grid {
+/* Accent colors double as a background wash, so several are too dark to read
+   as text. Lift them toward the page ink for labels, links, and handles. */
+.media-card,
+.discipline-card,
+.managed-card {
+  --card-accent-text: color-mix(
+    in srgb,
+    var(--card-accent, var(--accent)) 55%,
+    #ffe5e3
+  );
+}
+
+/* --- Role strip (home hero) --- */
+.role-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.role-chip {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.role-chip:nth-child(odd) {
+  border-color: rgba(216, 74, 74, 0.35);
+}
+
+/* --- Discipline grid --- */
+.discipline-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 16px;
 }
 
-.project-card {
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.03);
-  padding: 18px;
-  display: grid;
-  gap: 12px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+@media (min-width: 1000px) {
+  .discipline-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-.project-card:hover {
-  transform: translateY(-4px);
+.discipline-card {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--card-accent, var(--accent)) 12%, transparent),
+    rgba(255, 255, 255, 0.02)
+  );
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.discipline-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 50%, transparent);
+}
+
+.discipline-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--card-accent, var(--accent)) 22%, transparent);
+  color: var(--ink);
+}
+
+.discipline-label {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--card-accent-text);
+  font-weight: 600;
+}
+
+.discipline-headline {
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.discipline-body {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.discipline-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.discipline-tools span {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 3px 9px;
+}
+
+.discipline-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--card-accent-text);
+  transition: gap 0.2s ease;
+}
+
+.discipline-card:hover .discipline-cta {
+  gap: 10px;
+}
+
+/* --- Managed pages --- */
+.managed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.managed-card {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--card-accent, var(--accent)) 14%, transparent),
+    rgba(255, 255, 255, 0.02)
+  );
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.managed-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 50%, transparent);
+}
+
+.managed-card.is-static:hover {
+  transform: none;
+}
+
+.managed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.managed-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #7ddba5;
+  font-weight: 600;
+}
+
+.managed-live .icon {
+  animation: managed-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes managed-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.managed-platform {
+  color: var(--muted);
+}
+
+.managed-name {
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.managed-handle {
+  color: var(--card-accent-text);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.managed-focus {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.managed-body {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.managed-services {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.managed-services li {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 3px 9px;
+}
+
+.managed-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.managed-link-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--card-accent-text);
+  font-weight: 600;
+}
+
+/* --- About intro + portrait --- */
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.about-intro-copy {
+  display: grid;
+  gap: 18px;
+}
+
+.about-paragraph {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.about-role-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.about-role {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  border-left: 2px solid var(--accent);
+}
+
+.about-role-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-role-note {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.portrait {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: linear-gradient(150deg, #2a0f11, #140909 55%, #0b0505);
   box-shadow: var(--shadow);
 }
 
-.project-card-top {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
+/* Sits above the placeholder card, which shows through if the file is gone. */
+.portrait-img {
+  z-index: 1;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.95) contrast(1.04);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
 }
 
-.project-year {
-  font-weight: 600;
+.portrait-frame:hover .portrait-img {
+  transform: scale(1.04);
+  filter: saturate(1) contrast(1.08);
+}
+
+.portrait-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.portrait-placeholder-title {
+  font-family: var(--font-display, "Bebas Neue", sans-serif);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.portrait-placeholder-note {
+  font-size: 12px;
+  line-height: 1.6;
+  max-width: 26ch;
+}
+
+.portrait-placeholder code {
+  font-size: 11px;
+  color: var(--accent-soft);
+  word-break: break-all;
+}
+
+.portrait-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 30%,
+    transparent 35%,
+    rgba(8, 3, 3, 0.55) 100%
+  );
+}
+
+.portrait-corner {
+  position: absolute;
+  z-index: 3;
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgba(245, 231, 230, 0.5);
+  pointer-events: none;
+}
+
+.portrait-corner-tl {
+  top: 14px;
+  left: 14px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.portrait-corner-br {
+  right: 14px;
+  bottom: 14px;
+  border-left: none;
+  border-top: none;
+}
+
+.portrait-tag {
+  position: absolute;
+  z-index: 3;
+  left: 14px;
+  bottom: 14px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 4, 4, 0.7);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+}
+
+.portrait-caption {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .capability-grid {
@@ -1506,154 +1901,507 @@ button:focus-visible {
   color: #ffd2d2;
 }
 
-.gallery-grid {
+/* ---------------------------------------------------------------------------
+   Media cards — the gallery is the project section, so every project is a
+   poster frame with a silent preview on hover and a lightbox on click.
+   --------------------------------------------------------------------------- */
+.media-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
 }
 
-.gallery-card {
-  background: rgba(255, 255, 255, 0.03);
+.media-card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  text-align: left;
+  padding: 0;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
   overflow: hidden;
-  display: grid;
-  text-align: left;
-  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.gallery-preview {
-  min-height: 160px;
-  display: flex;
-  align-items: flex-end;
-  padding: 16px;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: #201815;
+.media-card:hover,
+.media-card:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 55%, transparent);
+}
+
+.media-card-frame {
   position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--card-accent, var(--accent)) 30%, #150a0a),
+    #0d0505
+  );
   overflow: hidden;
 }
 
-.gallery-thumb,
-.gallery-hover {
+.media-card-poster {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.gallery-thumb {
-  opacity: 0.8;
-  transition: opacity 0.2s ease;
+.media-card:hover .media-card-poster {
+  transform: scale(1.06);
 }
 
-.gallery-hover {
-  opacity: 0;
-  pointer-events: none;
+.media-card-preview {
+  position: absolute;
+  /* YouTube letterboxes its embeds; overscale so the frame stays filled. */
+  top: 50%;
+  left: 50%;
+  width: 175%;
+  height: 175%;
+  transform: translate(-50%, -50%);
   border: 0;
-  transition: opacity 0.2s ease;
-}
-
-.gallery-card:hover .gallery-thumb {
+  pointer-events: none;
   opacity: 0;
+  animation: media-preview-in 0.5s ease 0.35s forwards;
 }
 
-.gallery-card:hover .gallery-hover {
-  opacity: 1;
+@keyframes media-preview-in {
+  to {
+    opacity: 1;
+  }
 }
 
-.gallery-body {
+.media-card-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
   padding: 16px;
-  display: grid;
-  gap: 10px;
 }
 
-.gallery-section {
-  display: grid;
-  gap: 16px;
+.media-card-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(8, 3, 3, 0.85) 0%,
+    rgba(8, 3, 3, 0.15) 45%,
+    transparent 70%
+  );
 }
 
-.gallery-section + .gallery-section {
-  margin-top: 24px;
+.media-card-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
 }
 
-.gallery-section-title {
+.media-card-status,
+.media-card-count {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 12px;
+  gap: 5px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 4, 4, 0.72);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(6px);
   color: var(--muted);
 }
 
-.gallery-placeholder {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: rgba(255, 255, 255, 0.55);
+.media-card-status.status-live,
+.media-card-status.status-ongoing {
+  color: #7ddba5;
+  border-color: rgba(125, 219, 165, 0.4);
 }
 
-.gallery-modal {
+.media-card-status.status-in-development {
+  color: #f2c14e;
+  border-color: rgba(242, 193, 78, 0.4);
+}
+
+.media-card-count {
+  color: var(--ink);
+  margin-left: auto;
+}
+
+.media-card-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.85);
+  display: grid;
+  place-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(10, 4, 4, 0.6);
+  border: 1px solid rgba(245, 231, 230, 0.45);
+  backdrop-filter: blur(6px);
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.media-card:hover .media-card-play,
+.media-card:focus-visible .media-card-play {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.media-card-body {
+  display: grid;
+  gap: 6px;
+  padding: 0 18px 18px;
+}
+
+.media-card-category {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--card-accent-text);
+}
+
+.media-card-title {
+  font-family: var(--font-display, "Bebas Neue", sans-serif);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+
+.media-card-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.media-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.media-card-hint {
+  color: var(--card-accent-text);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------------
+   Lightbox — single showcase, or a carousel when a project has several items.
+   --------------------------------------------------------------------------- */
+.lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(5, 2, 2, 0.8);
+  z-index: 80;
   display: grid;
   place-items: center;
-  z-index: 40;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: rgba(5, 1, 1, 0.88);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+}
+
+.lightbox-panel {
+  position: relative;
+  width: min(1080px, 100%);
+  margin: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: linear-gradient(160deg, #1b0c0c, #120707 60%, #0b0505);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  display: grid;
+  place-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(10, 4, 4, 0.75);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+  color: var(--ink);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-close:hover {
+  background: var(--accent);
+  transform: rotate(90deg);
+}
+
+.lightbox-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #050101;
+}
+
+.lightbox-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.lightbox-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 32px;
+  text-align: center;
+}
+
+.lightbox-empty-title {
+  font-family: var(--font-display, "Bebas Neue", sans-serif);
+  font-size: 1.6rem;
+  letter-spacing: 0.1em;
+}
+
+.lightbox-empty-note {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 42ch;
+  line-height: 1.6;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(10, 4, 4, 0.7);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+  color: var(--ink);
+  transition: background 0.2s ease;
+}
+
+.lightbox-nav:hover {
+  background: var(--accent);
+}
+
+.lightbox-nav.prev {
+  left: 14px;
+}
+
+.lightbox-nav.next {
+  right: 14px;
+}
+
+.lightbox-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lightbox-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(245, 231, 230, 0.28);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-dot.active {
+  background: var(--accent);
+  transform: scale(1.35);
+}
+
+.lightbox-counter {
+  margin-left: 8px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.lightbox-info {
+  display: grid;
+  gap: 16px;
   padding: 24px;
 }
 
-.gallery-modal-frame {
-  width: min(1100px, 94vw);
-  aspect-ratio: 16 / 9;
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 18px;
-  overflow: hidden;
-  position: relative;
-}
-
-.gallery-modal-frame iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.gallery-modal-placeholder {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  color: rgba(255, 255, 255, 0.6);
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  font-size: 12px;
-}
-
-.gallery-modal-close {
-  position: absolute;
-  top: 24px;
-  right: 24px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--ink);
-  padding: 8px 12px;
-  border-radius: 999px;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  font-size: 10px;
-}
-
-.gallery-meta {
+.lightbox-info-head {
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.lightbox-category {
   font-size: 11px;
-  text-transform: uppercase;
   letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--accent-soft);
+}
+
+.lightbox-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.05;
+  margin-top: 4px;
+}
+
+.lightbox-caption {
+  margin-top: 6px;
   color: var(--muted);
+  font-size: 14px;
+}
+
+.lightbox-body {
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 72ch;
+}
+
+.lightbox-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.lightbox-meta div {
+  display: grid;
+  gap: 3px;
+}
+
+.lightbox-meta dt {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lightbox-meta dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lightbox-highlights {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.lightbox-highlights li::marker {
+  color: var(--accent);
+}
+
+.lightbox-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lightbox-stack span {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+}
+
+@media (max-width: 700px) {
+  .lightbox {
+    padding: 0;
+  }
+
+  .lightbox-panel {
+    border-radius: 0;
+    min-height: 100%;
+  }
+
+  .lightbox-info {
+    padding: 18px;
+  }
+
+  .lightbox-nav {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-card-preview {
+    animation: none;
+    opacity: 1;
+  }
+
+  .lightbox-close:hover {
+    transform: none;
+  }
 }
 
 .app-shell {
@@ -1827,6 +2575,15 @@ button:focus-visible {
   .hero-stat-grid {
     grid-template-columns: 1fr;
   }
+
+  .about-intro {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .portrait-frame {
+    max-width: min(420px, 100%);
+  }
 }
 
 @media (max-width: 700px) {
@@ -1895,10 +2652,6 @@ button:focus-visible {
     display: none;
   }
 
-  .gallery-modal-frame {
-    width: 96vw;
-  }
-
   .site-footer {
     padding: 32px 16px 40px;
   }
@@ -1911,6 +2664,19 @@ button:focus-visible {
   .footer-columns {
     grid-template-columns: 1fr;
   }
+
+  .discipline-card,
+  .managed-card {
+    padding: 18px;
+  }
+
+  .managed-name {
+    font-size: 1.7rem;
+  }
+
+  .about-role-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1921,5 +2687,23 @@ button:focus-visible {
   .animate-in {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .managed-live .icon {
+    animation: none;
+  }
+
+  .discipline-card:hover,
+  .managed-card:hover,
+  .media-card:hover {
+    transform: none;
+  }
+
+  .media-card:hover .media-card-poster {
+    transform: none;
+  }
+
+  .portrait-frame:hover .portrait-img {
+    transform: none;
   }
 }

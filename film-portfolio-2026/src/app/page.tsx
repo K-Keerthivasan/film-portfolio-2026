@@ -1,56 +1,45 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Boxes,
   Clapperboard,
-  Film,
-  Layers,
-  MonitorPlay,
-  Sparkles,
-  Wand2,
+  Share2,
+  Workflow,
 } from "lucide-react";
-import BadgeRow from "@/components/BadgeRow";
 import ReelHeroVideoSection from "@/components/ReelHeroVideoSection";
 import ScrollAnimator from "@/components/ScrollAnimator";
+import DisciplineGrid from "@/components/DisciplineGrid";
+import FeaturedWork from "@/components/FeaturedWork";
+import ManagedPages from "@/components/ManagedPages";
+import { getFeaturedProjects, getManagedPages } from "@/lib/content";
 import { resume } from "@/data/resume";
 import type { Metadata } from "next";
 
-const capabilities = [
-  {
-    title: "Demo Reels That Convert",
-    description:
-      "Short-form edits with strong hooks, retention-first pacing, and platform-fit storytelling.",
-    Icon: MonitorPlay,
-  },
-  {
-    title: "VFX Cleanup + Compositing",
-    description:
-      "Tracking, roto, cleanup, and integration that keeps the illusion invisible.",
-    Icon: Wand2,
-  },
-  {
-    title: "Cinematic Story Edits",
-    description:
-      "Narrative cutdowns, trailers, and branded stories for YouTube and socials.",
-    Icon: Film,
-  },
-  {
-    title: "Motion + Graphic Systems",
-    description:
-      "Titles, transitions, and motion design that elevate the cut without stealing focus.",
-    Icon: Layers,
-  },
+const roles = [
+  "Social Media Manager",
+  "Content Creator",
+  "Video Editor",
+  "VFX Artist",
+  "Game Artist",
 ];
 
 export const metadata: Metadata = {
   title: "Home",
   description:
-    "Demo reel, featured projects, and editing + VFX capabilities by Keerthivasan.",
+    "Social media management, content and editing, VFX, real-time game art, and content automation by Keerthivasan.",
   alternates: {
     canonical: "/",
   },
 };
 
-export default function Home() {
+export const revalidate = 300;
+
+export default async function Home() {
+  const [featured, managedPages] = await Promise.all([
+    getFeaturedProjects(4),
+    getManagedPages(),
+  ]);
+
   return (
     <div className="page home-page">
       <ScrollAnimator>
@@ -63,15 +52,30 @@ export default function Home() {
 
           <section className="hero animate-in">
             <div className="hero-left">
-              <p className="eyebrow">Filmmaker / VFX Artist</p>
+              <p className="eyebrow">Content · Social · VFX · Real-Time</p>
               <h1 className="hero-title">
                 {resume.name}
                 <span className="hero-title-accent">Studio</span>
               </h1>
+
+              <div className="role-strip">
+                {roles.map((role) => (
+                  <span key={role} className="role-chip">
+                    {role}
+                  </span>
+                ))}
+              </div>
+
               <p className="hero-summary">{resume.summary}</p>
+
               <div className="button-row">
+                <Link className="button primary" href="/gallery">
+                  <Workflow className="icon icon-sm" aria-hidden="true" />
+                  See the work
+                  <ArrowUpRight className="icon icon-sm" aria-hidden="true" />
+                </Link>
                 <a
-                  className="button primary play-button"
+                  className="button ghost play-button"
                   href={resume.links.vimeo}
                   target="_blank"
                   rel="noreferrer"
@@ -82,31 +86,39 @@ export default function Home() {
                     <span className="play-triangle" />
                   </span>
                 </a>
-                <Link className="button ghost" href="/about">
-                  About + Resume
-                  <ArrowUpRight className="icon icon-sm" aria-hidden="true" />
-                </Link>
               </div>
+
               <div className="hero-strip">
                 <span>{resume.contact.location}</span>
                 <span>Available for freelance + studio work</span>
                 <span>2026</span>
               </div>
             </div>
+
             <div className="hero-right">
               <div className="hero-stat-grid">
                 <div className="stat-card glass-panel">
-                  <Sparkles className="icon icon-sm" aria-hidden="true" />
+                  <Share2 className="icon icon-sm" aria-hidden="true" />
                   <div>
-                    <p className="stat-label">Focus</p>
-                    <p className="stat-value">Retention-first edits</p>
+                    <p className="stat-label">Managing</p>
+                    <p className="stat-value">
+                      {managedPages.length} live{" "}
+                      {managedPages.length === 1 ? "page" : "pages"}
+                    </p>
                   </div>
                 </div>
                 <div className="stat-card glass-panel">
-                  <Clapperboard className="icon icon-sm" aria-hidden="true" />
+                  <Boxes className="icon icon-sm" aria-hidden="true" />
                   <div>
-                    <p className="stat-label">Specialty</p>
-                    <p className="stat-value">Reels + YouTube</p>
+                    <p className="stat-label">Pipeline</p>
+                    <p className="stat-value">Plan → shoot → cut → comp → post</p>
+                  </div>
+                </div>
+                <div className="stat-card glass-panel">
+                  <Workflow className="icon icon-sm" aria-hidden="true" />
+                  <div>
+                    <p className="stat-label">Automation</p>
+                    <p className="stat-value">Resume Studio + Post Studio</p>
                   </div>
                 </div>
               </div>
@@ -116,25 +128,44 @@ export default function Home() {
           <section className="section-block animate-in">
             <div className="section-heading split">
               <div>
-                <p className="eyebrow">Capabilities</p>
-                <h2 className="section-title">Built for modern platforms.</h2>
+                <p className="eyebrow">What I Do</p>
+                <h2 className="section-title">Five disciplines, one pipeline.</h2>
               </div>
               <p className="section-note">
-                I help brands and creators turn raw footage into high-performing
-                edits, then layer in VFX and motion for cinematic polish.
+                Most briefs need a strategist, an editor, a compositor, and
+                someone who can build the tool that ships it. I do all of it,
+                which is why nothing gets lost in the handoff.
               </p>
             </div>
-            <div className="capability-grid">
-              {capabilities.map((item) => (
-                <div key={item.title} className="capability-card">
-                  <div className="capability-icon">
-                    <item.Icon className="icon icon-md" aria-hidden="true" />
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </div>
-              ))}
+            <DisciplineGrid />
+          </section>
+
+          <section className="section-block animate-in">
+            <div className="section-heading split">
+              <div>
+                <p className="eyebrow">Social Media Management</p>
+                <h2 className="section-title">Pages I run.</h2>
+              </div>
+              <p className="section-note">
+                Live accounts I manage end to end — content calendar, creative,
+                publishing, and the analytics that shape the next batch.
+              </p>
             </div>
+            <ManagedPages pages={managedPages} />
+          </section>
+
+          <section className="section-block animate-in">
+            <div className="section-heading split">
+              <div>
+                <p className="eyebrow">Featured</p>
+                <h2 className="section-title">Selected work.</h2>
+              </div>
+              <Link className="button ghost" href="/gallery">
+                Open the gallery
+                <ArrowUpRight className="icon icon-sm" aria-hidden="true" />
+              </Link>
+            </div>
+            <FeaturedWork projects={featured} />
           </section>
 
           <section className="section-block animate-in">
@@ -166,7 +197,6 @@ export default function Home() {
               </a>
             </div>
           </section>
-
         </main>
       </ScrollAnimator>
     </div>

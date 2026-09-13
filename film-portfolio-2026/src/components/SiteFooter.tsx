@@ -18,7 +18,8 @@ export default function SiteFooter() {
             <span>{resume.name}</span>
           </div>
           <p className="footer-tagline">
-            Cinematic edits, VFX polish, and story-driven reels.
+            Social media management, content and editing, VFX, real-time art,
+            and the automation that ships it.
           </p>
           <div className="footer-links">
             <a href={`mailto:${resume.contact.email}`}>{resume.contact.email}</a>

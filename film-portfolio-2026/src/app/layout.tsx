@@ -7,7 +7,7 @@ import { resume } from "@/data/resume";
 const siteUrl = "https://film.kkvasan.ca";
 const siteName = "Film Portfolio";
 const siteDescription =
-  "Filmmaker and VFX artist portfolio featuring reels, VFX studies, and editing work.";
+  "Social media manager, content creator, video editor, VFX artist, and game artist. Managed pages, content automation, edits, compositing, and real-time art.";
 const siteAlternates = ["https://film.kkvasan.com"];
 
 const manrope = Manrope({
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
         url: "/og/film-portfolio-og.svg",
         width: 1200,
         height: 630,
-        alt: "Film Portfolio by Keerthivasan",
+        alt: "Portfolio by Keerthivasan - social, content, VFX, and real-time art",
       },
     ],
   },
@@ -57,9 +57,16 @@ export const metadata: Metadata = {
     images: ["/og/film-portfolio-og.svg"],
   },
   keywords: [
-    "Filmmaker",
+    "Social media manager",
+    "Content creator",
+    "Content management",
+    "Social media automation",
     "Video editor",
     "VFX artist",
+    "Compositing",
+    "Game artist",
+    "Unreal Engine artist",
+    "Real-time 3D",
     "Motion graphics",
     "Demo reel",
     "YouTube editing",

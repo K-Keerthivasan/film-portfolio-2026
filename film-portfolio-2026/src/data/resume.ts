@@ -42,9 +42,9 @@ export type ResumeData = {
 
 export const resume: ResumeData = {
   name: "KEERTHIVASAN",
-  title: "Filmmaker & VFX Artist",
+  title: "Social Media Manager, Content Creator, Editor, VFX & Game Artist",
   summary:
-    "I create Instagram Reels, ad content, and YouTube videos with strong hooks, clean pacing, and platform-fit edits using Premiere Pro, DaVinci Resolve, and After Effects. I am looking for a role where I can keep improving my editing and help a brand grow through consistent, high-quality content.",
+    "I run social pages end to end and build everything that goes on them. Content strategy and management, short-form and long-form editing, VFX and compositing, real-time and game art in Unreal and Blender, and the automation tools that keep it all shipping on schedule. One person, the whole pipeline: plan it, shoot it, cut it, comp it, post it.",
   contact: {
     email: "kkvasan99@gmail.com",
     phone: "226-977-6398",
@@ -59,12 +59,14 @@ export const resume: ResumeData = {
     vimeo: "https://vimeo.com/1160570144?share=copy&fl=sv&fe=ci",
   },
   highlights: [
+    "Social media management: strategy, calendar, publishing, and reporting.",
     "Short-form and long-form edits for Reels, Shorts, and YouTube.",
-    "Platform-focused pacing with strong hooks and retention-first cuts.",
-    "Experienced in social campaign planning and delivery workflows.",
-    "Preferred name: Keerthi.",
+    "VFX compositing: tracking, roto, cleanup, and CG integration.",
+    "Game and real-time art in Unreal Engine and Blender.",
+    "Automation tooling (n8n + AI) for content and publishing pipelines.",
     "Camera proficiency: Sony Alpha 7, Sony FX3, GoPro, iPhone 17.",
     "Equipment: iPhone 17 Pro, DJI gimbal, tripod, DJI Mic Mini, SSDs.",
+    "Preferred name: Keerthi.",
   ],
   experience: [
     {
@@ -158,9 +160,14 @@ export const resume: ResumeData = {
     ],
   },
   whatIDo: [
-    "Strong hooks and clean pacing",
-    "Platform-fit edits for Reels/Shorts/YouTube",
+    "Social media management + content strategy",
+    "Content calendars and publishing workflows",
+    "Short-form editing for Reels, Shorts, and ads",
+    "Long-form editing for YouTube and story cuts",
+    "VFX compositing, tracking, roto, and cleanup",
+    "Game and real-time art in Unreal Engine",
     "Motion graphics for titles and transitions",
-    "Thumbnail and social creative design",
+    "Thumbnail, poster, and social creative design",
+    "Automation pipelines for content and posting",
   ],
 };
