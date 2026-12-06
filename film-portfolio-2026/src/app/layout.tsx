@@ -5,9 +5,10 @@ import AppShell from "@/components/AppShell";
 import { resume } from "@/data/resume";
 
 const siteUrl = "https://film.kkvasan.ca";
-const siteName = "Film Portfolio";
+const siteName = "Keerthivasan";
+const siteTitle = "Keerthivasan | Social Media, Video, VFX & Graphic Design Portfolio";
 const siteDescription =
-  "Social media manager, content creator, video editor, VFX artist, and game artist. Managed pages, content automation, edits, compositing, and real-time art.";
+  "Portfolio of Keerthivasan: social media manager, graphic designer, video editor, VFX and game artist. Brand systems, social and Reels templates, content automation apps, edits, compositing and real-time art.";
 const siteAlternates = ["https://film.kkvasan.com"];
 
 const manrope = Manrope({
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     icon: "/logo.svg",
   },
   title: {
-    default: siteName,
+    default: siteTitle,
     template: `%s | ${siteName}`,
   },
   description: siteDescription,
@@ -37,24 +38,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    title: siteName,
+    title: siteTitle,
     description: siteDescription,
     siteName,
     locale: "en_US",
     images: [
       {
-        url: "/og/film-portfolio-og.svg",
+        url: "/og/film-portfolio-og.png",
         width: 1200,
         height: 630,
-        alt: "Portfolio by Keerthivasan - social, content, VFX, and real-time art",
+        alt: "Keerthivasan portfolio: social media, graphic design, video, VFX and real-time art",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteName,
+    title: siteTitle,
     description: siteDescription,
-    images: ["/og/film-portfolio-og.svg"],
+    images: ["/og/film-portfolio-og.png"],
   },
   keywords: [
     "Social media manager",
@@ -71,6 +72,12 @@ export const metadata: Metadata = {
     "Demo reel",
     "YouTube editing",
     "Reels editor",
+    "Graphic designer",
+    "Brand identity",
+    "Social media templates",
+    "Instagram post design",
+    "Packaging design",
+    "Brand concept mockups",
   ],
   authors: [{ name: "Keerthivasan" }],
   creator: "Keerthivasan",
@@ -106,6 +113,16 @@ const structuredData = {
       name: resume.name,
       jobTitle: resume.title,
       url: siteUrl,
+      image: `${siteUrl}/og/film-portfolio-og.png`,
+      knowsAbout: [
+        "Social media management",
+        "Graphic design",
+        "Brand identity",
+        "Video editing",
+        "Visual effects",
+        "Unreal Engine",
+        "Content automation",
+      ],
       sameAs: [
         resume.links.vimeo,
         resume.links.youtube,

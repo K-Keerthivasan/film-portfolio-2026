@@ -17,6 +17,7 @@ export const PROJECT_CATEGORIES = [
   "Content & Editing",
   "VFX & Post",
   "Game & Real-Time",
+  "Graphic Design & Branding",
   "Photography",
 ] as const;
 
@@ -81,6 +82,13 @@ const video = (url: string, caption?: string): MediaItem => ({
   caption: caption ?? null,
 });
 
+const image = (url: string, caption: string): MediaItem => ({
+  kind: "image",
+  url,
+  thumb: null,
+  caption,
+});
+
 export const projectSeed: Project[] = [
   // --- Automation tools ------------------------------------------------
   {
@@ -129,8 +137,16 @@ export const projectSeed: Project[] = [
     year: "2025 - Present",
     status: "In Development",
     href: null,
-    coverUrl: null,
-    media: [],
+    coverUrl: "/work/k2press-01_title.webp",
+    media: [
+      image("/work/k2press-01_title.webp", "K2 Press carousel, slide 1: the hook slide rendered straight from a topic brief"),
+      image("/work/k2press-02_content.webp", "K2 Press carousel, slide 2: content slide with the brand grid and safe margins"),
+      image("/work/k2press-03_content.webp", "K2 Press carousel, slide 3: second content slide from the same template"),
+      image("/work/k2press-04_outro.webp", "K2 Press carousel, slide 4: follow / save outro"),
+      image("/work/k2press-jkr_title.webp", "The same engine re-skinned for JKR: title card"),
+      image("/work/k2press-jkr_content.webp", "JKR content slide from the shared template set"),
+      image("/work/k2press-jkr_outro.webp", "JKR outro slide"),
+    ],
     accent: "#e0603f",
     stack: ["n8n", "Meta Graph API", "GPT-assisted scripting", "Supabase"],
     highlights: [
@@ -162,8 +178,17 @@ export const projectSeed: Project[] = [
     year: "2021 - Present",
     status: "Ongoing",
     href: "https://k2digitalmedia.ca/",
-    coverUrl: null,
-    media: [],
+    coverUrl: "/work/k2-post-title.webp",
+    media: [
+      image("/work/k2-variations.webp", "K2 post system: six layouts across the Navy, Teal and Light colourways"),
+      image("/work/k2-reels.webp", "K2 Reels kit: hook, caption, tips, quote, before/after and news-brief layouts in 9:16 with safe zones"),
+      image("/work/k2-platforms.webp", "K2 on other platforms: YouTube thumbnail, LinkedIn banner, Pinterest pin, avatars and story highlights"),
+      image("/work/k2-post-title.webp", "K2 title post (4:5)"),
+      image("/work/k2-post-offer.webp", "K2 offer post in the Teal colourway"),
+      image("/work/k2-reel-hook.webp", "K2 Reel hook card"),
+      image("/work/k2-yt-thumb.webp", "K2 YouTube thumbnail template"),
+      image("/work/ui-k2-home-desktop.webp", "k2digitalmedia.ca: the studio website I designed and built (desktop)"),
+    ],
     accent: "#c83c56",
     stack: [
       "Premiere Pro",
@@ -199,8 +224,15 @@ export const projectSeed: Project[] = [
     year: "2023 - Present",
     status: "Ongoing",
     href: "https://www.youtube.com/@JKR-Film",
-    coverUrl: null,
-    media: [],
+    coverUrl: "/work/jkr-post-title.webp",
+    media: [
+      image("/work/jkr-variations.webp", "JKR post system: six layouts across the Black, Red and White colourways"),
+      image("/work/jkr-reels.webp", "JKR Reels kit: hook, gameplay caption, top 3, quote, side-by-side and end card"),
+      image("/work/jkr-platforms.webp", "JKR thumbnails, banners, avatars and highlight covers"),
+      image("/work/jkr-post-breaking.webp", "JKR breaking-news post in the Red colourway"),
+      image("/work/jkr-reel-hook.webp", "JKR Reel hook card"),
+      image("/work/jkr-yt-thumb.webp", "JKR YouTube thumbnail template"),
+    ],
     accent: "#a8354f",
     stack: ["Premiere Pro", "YouTube Studio", "Photoshop", "Canva"],
     highlights: [
@@ -214,6 +246,167 @@ export const projectSeed: Project[] = [
     ],
     featured: true,
     sortOrder: 40,
+  },
+
+  // --- Graphic design & branding ---------------------------------------
+  {
+    slug: "shorts-factory",
+    title: "Shorts Factory",
+    subtitle: "Desktop video editor that turns long footage into finished Reels and Shorts",
+    category: "Social Media Automation",
+    disciplines: ["Automation", "Editing", "Product", "Design"],
+    summary:
+      "My own short-form editor: a native desktop app with 21 reel templates, local AI captions and cards, and one-click publishing to Instagram and YouTube.",
+    description:
+      "Shorts Factory started as an Electron tool with seven reel layouts and grew into a native desktop editor built on a Rust NLE core. It has a real timeline, colour, keyframes, scopes and export, plus a template library for hooks, captions, tips, quotes, splits and end cards in each brand's colours. Local AI drafts the caption cards, and finished cuts publish straight to Instagram Reels and YouTube Shorts on a schedule.",
+    role: "Product design, UI, build and the template system",
+    client: "K2 Digital Media",
+    year: "2025 - Present",
+    status: "In Development",
+    href: null,
+    coverUrl: "/work/filmcraft-hero.webp",
+    media: [
+      image("/work/filmcraft-hero.webp", "Editor workspace: effect controls, program monitor, colour panel and multi-track timeline"),
+      image("/work/filmcraft-timeline.webp", "Timeline with titles, B-roll, picture and audio tracks"),
+      image("/work/filmcraft-color.webp", "Colour page with the grading controls"),
+      image("/work/filmcraft-scopes.webp", "Scopes for exposure and colour checks"),
+      image("/work/filmcraft-keyframes.webp", "Keyframe editing"),
+      image("/work/filmcraft-effects.webp", "Effects browser"),
+      image("/work/filmcraft-export.webp", "Export presets for Reels, Shorts and long-form"),
+      image("/work/k2-reels.webp", "The reel template set the app renders, shown in the K2 brand"),
+      image("/work/jkr-reels.webp", "The same templates re-skinned for JKR"),
+    ],
+    accent: "#00b4c8",
+    stack: ["Rust", "Electron (v1)", "Local LLM", "FFmpeg", "Meta Graph API", "YouTube Data API"],
+    highlights: [
+      "21 reel templates with brand colourways and 9:16 safe zones built in.",
+      "Local AI drafts hook and caption cards, so nothing leaves the machine.",
+      "Scheduled publishing to Instagram Reels and YouTube Shorts.",
+    ],
+    metrics: [
+      { label: "Templates", value: "21 reel layouts" },
+      { label: "Publishing", value: "IG + YouTube" },
+    ],
+    featured: true,
+    sortOrder: 25,
+  },
+  {
+    slug: "brand-system",
+    title: "K2 x JKR Brand System",
+    subtitle: "One design system, two brands, every social format",
+    category: "Graphic Design & Branding",
+    disciplines: ["Brand Identity", "Graphic Design", "Design Systems", "Social Templates"],
+    summary:
+      "I audited the colour and type drift across both brands' templates, rebuilt them as one token system, and designed post, reel and platform kits in three colourways each.",
+    description:
+      "Over time the K2 and JKR templates drifted: four blues, three reds and mixed fonts. I rebuilt them as one system: shared Roboto and Roboto Mono type, a locked palette per brand (K2 navy and teal, JKR black and red), and three colourways each. From that I designed six post layouts, a Reels kit with 250 px top and 300 px bottom safe zones, and thumbnails, banners, pins, avatars and highlight covers.",
+    role: "Brand and graphic designer",
+    client: "K2 Digital Media / JKR",
+    year: "2026",
+    status: "Live",
+    href: null,
+    coverUrl: "/work/brand-system.webp",
+    media: [
+      image("/work/brand-system.webp", "Brand system v2: tokens, type scale, colourways and safe zones for both brands"),
+      image("/work/k2-variations.webp", "K2: six post layouts x three colourways"),
+      image("/work/jkr-variations.webp", "JKR: six post layouts x three colourways"),
+      image("/work/k2-reels.webp", "K2 Reels kit"),
+      image("/work/jkr-reels.webp", "JKR Reels kit"),
+      image("/work/k2-platforms.webp", "K2 platform kit"),
+      image("/work/jkr-platforms.webp", "JKR platform kit"),
+    ],
+    accent: "#ed1c24",
+    stack: ["Photoshop", "Illustrator", "HTML/CSS templates", "Design tokens"],
+    highlights: [
+      "Fixed colour and font drift with one token set per brand.",
+      "Three colourways per brand, so the feed stays varied but on-brand.",
+      "Every layout ships as a reusable template the automation tools render.",
+    ],
+    metrics: [
+      { label: "Layouts", value: "18 post + 24 reel" },
+      { label: "Brands", value: "2, one system" },
+    ],
+    featured: true,
+    sortOrder: 45,
+  },
+  {
+    slug: "brand-concepts",
+    title: "Brand Concept Series",
+    subtitle: "Unofficial campaigns, packaging and editorial for brands I admire",
+    category: "Graphic Design & Branding",
+    disciplines: ["Graphic Design", "Packaging", "Editorial", "Advertising"],
+    summary:
+      "Self-initiated spec work: packaging, out-of-home, social ads, editorial covers and stationery, each built around one idea for a well-known brand.",
+    description:
+      "A practice series where I pick a brand and a format and design a campaign piece as if it were a brief: a Penguin Classics cover, a WIRED issue, LaCroix cans, a Nike billboard, Spotify Wrapped story ads, Starbucks holiday cups, a Duolingo bus-shelter poster and a Patagonia stationery set. These are concepts only and are not affiliated with or endorsed by any of these brands.",
+    role: "Concept, art direction and design",
+    client: "Self-initiated (concept work)",
+    year: "2026",
+    status: "Live",
+    href: null,
+    coverUrl: "/work/nike-billboard.webp",
+    media: [
+      image("/work/nike-billboard.webp", "Nike concept: 'Run the city' billboard on a city building at dusk"),
+      image("/work/spotify-wrapped-ads.webp", "Spotify concept: Wrapped Instagram story ads"),
+      image("/work/penguin-frankenstein.webp", "Penguin Classics concept: Frankenstein cover redesign"),
+      image("/work/wired-cover.webp", "WIRED concept: 'The machines are dreaming' cover"),
+      image("/work/lacroix-cans.webp", "LaCroix concept: summer can range"),
+      image("/work/starbucks-holiday-cups.webp", "Starbucks concept: holiday cup set"),
+      image("/work/duolingo-bus-shelter.webp", "Duolingo concept: bus-shelter poster"),
+      image("/work/patagonia-stationery.webp", "Patagonia concept: stationery and identity set"),
+    ],
+    accent: "#ff5a1f",
+    stack: ["Illustrator", "Photoshop", "HTML/CSS mockups"],
+    highlights: [
+      "Eight brands, eight formats: packaging, OOH, social, editorial and stationery.",
+      "Each piece starts from one line of strategy, not just a style.",
+      "Unofficial concept work, not affiliated with the brands shown.",
+    ],
+    metrics: [
+      { label: "Concepts", value: "8 brands" },
+      { label: "Formats", value: "Print, OOH, social" },
+    ],
+    featured: false,
+    sortOrder: 46,
+  },
+  {
+    slug: "web-ui-design",
+    title: "Web & UI Design",
+    subtitle: "k2digitalmedia.ca, dev.kkvasan.ca and film.kkvasan.ca",
+    category: "Graphic Design & Branding",
+    disciplines: ["UI Design", "UX", "Web Design", "Front-end"],
+    summary:
+      "Three sites I designed and built: the K2 studio site, my developer portfolio and this film portfolio, each with its own visual language on a shared component approach.",
+    description:
+      "The K2 Digital Media site sells studio services with a dark, teal-accented layout and a works library that feeds both K2 and my dev portfolio. The dev portfolio is a fast, content-first project index. This film site leads with motion: a projector hero, a filterable gallery and lightbox carousels. All three are responsive, built mobile-first, and run on Next.js and Supabase.",
+    role: "UI/UX designer and front-end developer",
+    client: "K2 Digital Media / personal",
+    year: "2024 - Present",
+    status: "Live",
+    href: "https://k2digitalmedia.ca/",
+    coverUrl: "/work/ui-k2-home-desktop.webp",
+    media: [
+      image("/work/ui-k2-home-desktop.webp", "k2digitalmedia.ca home page (desktop)"),
+      image("/work/ui-k2-home-mobile.webp", "k2digitalmedia.ca on mobile"),
+      image("/work/ui-dev-home-desktop.webp", "dev.kkvasan.ca home page (desktop)"),
+      image("/work/ui-dev-projects-desktop.webp", "dev.kkvasan.ca project index"),
+      image("/work/ui-dev-home-mobile.webp", "dev.kkvasan.ca on mobile"),
+      image("/work/ui-film-gallery-desktop.webp", "film.kkvasan.ca gallery with category filters"),
+      image("/work/ui-film-home-mobile.webp", "film.kkvasan.ca on mobile"),
+    ],
+    accent: "#00c896",
+    stack: ["Next.js", "React", "Tailwind CSS", "Supabase"],
+    highlights: [
+      "Three distinct visual languages from one component approach.",
+      "Mobile-first layouts tested at phone, tablet and desktop widths.",
+      "One shared works library feeds the studio site and the dev portfolio.",
+    ],
+    metrics: [
+      { label: "Sites", value: "3 live" },
+      { label: "Stack", value: "Next.js + Supabase" },
+    ],
+    featured: false,
+    sortOrder: 47,
   },
 
   // --- Films, VFX, real-time -------------------------------------------

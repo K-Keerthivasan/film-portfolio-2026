@@ -42,3 +42,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Supabase row backups written by seed:projects --only (may hold unpublished drafts)
+backups/
