@@ -922,3 +922,198 @@ h3 em,
     animation: none;
   }
 }
+
+
+/* ------------------------------------------------------------------
+   Lightbox views: Slides / Scroll (infinite wireframe feed) / Grid.
+   LEARNING NOTE: the feed and sheet are fixed-height scroll panels
+   inside the lightbox, so the page behind never moves; the dashed
+   outlines, corner ticks and mono labels give the "wireframe" look.
+   ------------------------------------------------------------------ */
+.lightbox-dots { flex-wrap: wrap; }
+
+.lb-views {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  margin-right: auto;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.lb-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lb-view:hover { color: var(--ink); }
+
+.lb-view[aria-pressed="true"] {
+  background: var(--ink);
+  color: #120707;
+}
+
+.lightbox-dots:has(.lb-views) .lightbox-counter { margin-left: auto; }
+.lightbox-dots:has(.lb-views) .lightbox-dot:first-of-type { margin-left: auto; }
+
+.lb-feed,
+.lb-sheet {
+  height: min(72vh, 680px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    linear-gradient(rgba(245, 231, 230, 0.035) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(245, 231, 230, 0.035) 1px, transparent 1px) 0 0 / 24px 24px,
+    #050101;
+  scrollbar-width: thin;
+}
+
+.lb-feed { padding: 28px clamp(16px, 6vw, 96px); }
+
+.lb-feed-loop { display: grid; gap: 28px; }
+.lb-feed-loop + .lb-feed-loop { margin-top: 28px; }
+
+.lb-feed-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lb-feed-divider::before,
+.lb-feed-divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed rgba(245, 231, 230, 0.2);
+}
+
+.lb-feed-divider span { color: var(--accent); }
+
+.lb-wire { margin: 0; }
+
+.lb-wire-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 10px;
+  min-width: 0;
+}
+
+.lb-wire-label {
+  flex: none;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.lb-wire-label em {
+  margin-left: 6px;
+  font-style: normal;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.lb-wire-caption {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.lb-wire-body {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px dashed rgba(245, 231, 230, 0.22);
+  background: rgba(5, 1, 1, 0.6);
+  cursor: zoom-in;
+  transition: border-color 0.2s ease;
+}
+
+.lb-wire-body:hover { border-color: var(--accent); }
+
+.lb-wire-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lb-tick {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--accent);
+  border-style: solid;
+  border-width: 0;
+}
+
+.lb-tick.tl { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+.lb-tick.tr { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+.lb-tick.bl { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+.lb-tick.br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+.lb-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  padding: 14px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: rgba(10, 4, 4, 0.75);
+  color: var(--ink);
+}
+
+.lb-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  align-content: start;
+  gap: 18px;
+  padding: 24px;
+}
+
+.lb-sheet-tile {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  text-align: left;
+  border: 1px dashed rgba(245, 231, 230, 0.22);
+  transition: border-color 0.2s ease;
+}
+
+.lb-sheet-tile:hover,
+.lb-sheet-tile.active { border-color: var(--accent); border-style: solid; }
+
+.lb-sheet-tile img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #0b0505;
+}
+
+@media (max-width: 700px) {
+  .lb-views { margin-right: 0; width: 100%; justify-content: center; }
+  .lightbox-dots:has(.lb-views) .lightbox-dot:first-of-type { margin-left: 0; }
+  .lb-feed, .lb-sheet { height: 70vh; }
+  .lb-feed { padding: 20px 14px; }
+  .lb-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px; }
+}
