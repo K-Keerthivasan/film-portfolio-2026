@@ -18,7 +18,6 @@ export const PROJECT_CATEGORIES = [
   "VFX & Post",
   "Game & Real-Time",
   "Graphic Design & Branding",
-  "Web Design",
   "Photography",
 ] as const;
 
@@ -342,49 +341,6 @@ export const projectSeed: Project[] = [
     featured: false,
     sortOrder: 46,
   },
-  {
-    slug: "web-ui-design",
-    title: "Web & UI Design",
-    subtitle: "k2digitalmedia.ca, the K2 link hub and both portfolios",
-    category: "Graphic Design & Branding",
-    disciplines: ["UI Design", "UX", "Web Design", "Front-end"],
-    summary:
-      "Sites I designed and built: the K2 studio site and its link hub, my developer portfolio and this film portfolio, each with its own visual language.",
-    description:
-      "The K2 Digital Media site sells studio services with a dark, teal-accented layout and a works library that feeds both K2 and my dev portfolio. The K2 link hub turns one bio link into contact, quote and service routes. The dev portfolio uses a blueprint-style system with its own UI/UX panel. This film site uses a cinema-editorial system: film grain, serif italics, a Reels-style rail and a separate graphic design panel. All three are responsive, built mobile-first, and run on Next.js and Supabase.",
-    role: "UI/UX designer and front-end developer",
-    client: "K2 Digital Media / personal",
-    year: "2024 - Present",
-    status: "Live",
-    href: "https://k2digitalmedia.ca/",
-    coverUrl: "/work/ui-k2-home-desktop.webp",
-    media: [
-      image("/work/ui-k2-home-desktop.webp", "k2digitalmedia.ca home page (desktop)"),
-      image("/work/ui-k2-home-mobile.webp", "k2digitalmedia.ca on mobile"),
-      image("/work/ui-dev-home-desktop.webp", "dev.kkvasan.ca home page (desktop)"),
-      image("/work/ui-dev-projects-desktop.webp", "dev.kkvasan.ca project index"),
-      image("/work/ui-dev-home-mobile.webp", "dev.kkvasan.ca on mobile"),
-      image("/work/ui-film-gallery-desktop.webp", "film.kkvasan.ca gallery with category filters"),
-      image("/work/ui-film-home-mobile.webp", "film.kkvasan.ca on mobile"),
-      image("/work/ui-k2-links-mobile.webp", "K2 link hub at kkvasan.ca/k2 on a phone"),
-      image("/work/ui-k2-links-desktop.webp", "K2 link hub on desktop"),
-    ],
-    accent: "#00c896",
-    stack: ["Next.js", "React", "Tailwind CSS", "Supabase"],
-    highlights: [
-      "Three distinct visual languages from one component approach.",
-      "Mobile-first layouts tested at phone, tablet and desktop widths.",
-      "One shared works library feeds the studio site and the dev portfolio.",
-    ],
-    metrics: [
-      { label: "Sites", value: "4 live" },
-      { label: "Stack", value: "Next.js + Supabase" },
-    ],
-    featured: false,
-    sortOrder: 47,
-  },
-
-  // --- Films, VFX, real-time -------------------------------------------
   {
     slug: "vfx-scene",
     title: "VFX Scene",

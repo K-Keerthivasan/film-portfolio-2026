@@ -4,15 +4,13 @@ import type { MediaItem, Project, ProjectCategory } from "@/data/projects";
 /**
  * K2 Digital Media's project library (the `our-works` table on K2's Supabase).
  *
- * Read-only: this site never writes to K2's table. Rows are mapped onto this
- * site's Project shape and merged into the gallery, so anything added on
- * k2digitalmedia.ca shows up here on the next revalidation.
+ * Read-only: this site never writes to K2's table. Only the creative work
+ * comes across (graphic design and video); K2's websites, templates and
+ * automation belong on the dev portfolio, so they are left out here.
  *
  * Env: K2_SUPABASE_URL and K2_SUPABASE_ANON_KEY (server-only). Without them
  * this returns an empty list and the site renders as before.
  */
-
-const K2_SITE = "https://www.k2digitalmedia.ca";
 
 type OurWorksRow = {
   id: number;
@@ -47,7 +45,6 @@ const ALREADY_HERE = new Set([
 function categoryFor(raw: string): ProjectCategory | null {
   const value = raw.trim().toLowerCase();
   if (value === "graphic-design" || value === "graphics design") return "Graphic Design & Branding";
-  if (value === "web-design" || value === "web-design-template") return "Web Design";
   if (value === "video-production") return "Content & Editing";
   return null;
 }
@@ -78,7 +75,6 @@ function toProject(row: OurWorksRow, index: number): Project | null {
   const { title, subtitle } = splitTitle(clean(row.title?.replace(/\s+[\u2014\u2013]\s+/, " - ")) || "Untitled");
   const description = clean(row.content);
   const thumb = row.thumbnailURL?.trim() || null;
-  const isTemplate = row.category?.trim() === "web-design-template";
 
   const media: MediaItem[] = [];
   if (row.videoURL?.trim()) media.push({ kind: "video", url: row.videoURL.trim(), thumb, caption: title });
@@ -93,20 +89,20 @@ function toProject(row: OurWorksRow, index: number): Project | null {
   return {
     slug: `k2-${route}`,
     title,
-    subtitle: subtitle ?? (isTemplate ? "K2 website template" : "K2 Digital Media"),
+    subtitle: subtitle ?? "K2 Digital Media",
     category,
-    disciplines: category === "Web Design" ? ["Web Design", "Next.js"] : ["Graphic Design"],
+    disciplines: category === "Content & Editing" ? ["Video"] : ["Graphic Design"],
     summary: clean(row.description) || null,
     description: description ? description.slice(0, 900) : null,
-    role: "Designer and developer, K2 Digital Media",
+    role: "Designer, K2 Digital Media",
     client: "K2 Digital Media",
     year: null,
     status: "Live",
-    href: live ?? (category === "Web Design" ? `${K2_SITE}/work/${route}` : null),
+    href: live,
     coverUrl: thumb,
     media,
     accent: "#00b4c8",
-    stack: isTemplate ? ["Next.js", "Template"] : [],
+    stack: [],
     highlights: [],
     metrics: [],
     featured: false,

@@ -36,7 +36,7 @@ export default async function DesignPage() {
             </h1>
             <p className="page-summary">
               Brand systems and social templates for the pages I run, spec
-              campaigns for brands I admire, and the UI of the sites I build.
+              campaigns for brands I admire, and print and menu design for K2 clients.
               Click any piece to step through the full project.
             </p>
             <div className="design-stats">
