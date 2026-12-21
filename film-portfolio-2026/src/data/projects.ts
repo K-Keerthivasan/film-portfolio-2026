@@ -1,7 +1,7 @@
 /**
  * Seed content for the Supabase `projects` / `managed_pages` tables.
  *
- * `projects` is the whole body of work — it drives the Gallery (which is the
+ * `projects` is the whole body of work. It drives the Gallery (which is the
  * project section) and the featured row on the home page. Each project carries
  * a `media` array: one entry renders as a single showcase, several render as a
  * carousel in the lightbox.
@@ -20,6 +20,9 @@ export const PROJECT_CATEGORIES = [
   "Graphic Design & Branding",
   "Photography",
 ] as const;
+
+/** The category the /design panel shows (and the gallery leaves out). */
+export const DESIGN_CATEGORY: ProjectCategory = "Graphic Design & Branding";
 
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 
@@ -91,37 +94,6 @@ const image = (url: string, caption: string): MediaItem => ({
 
 export const projectSeed: Project[] = [
   // --- Automation tools ------------------------------------------------
-  {
-    slug: "resume-studio",
-    title: "Resume Studio",
-    subtitle: "Automated resume + application content engine",
-    category: "Social Media Automation",
-    disciplines: ["Automation", "Content Systems", "Product"],
-    summary:
-      "A studio tool that turns one profile into tailored resumes, cover letters, and outreach posts, so applying stops being copy-paste work.",
-    description:
-      "Resume Studio takes a single structured profile and generates role-specific resumes, cover letters, and the social posts that go with a job hunt. Templates, tone, and keyword targeting are all driven from one place, so an application set that used to take an evening ships in minutes.",
-    role: "Design, build, and content systems",
-    client: "K2 Digital Media",
-    year: "2025 - Present",
-    status: "In Development",
-    href: null,
-    coverUrl: null,
-    media: [],
-    accent: "#d84a4a",
-    stack: ["n8n", "GPT-assisted scripting", "Next.js", "Supabase"],
-    highlights: [
-      "One structured profile fans out into resumes, letters, and posts.",
-      "Keyword targeting tuned per role instead of per document.",
-      "Template system keeps tone and branding consistent across outputs.",
-    ],
-    metrics: [
-      { label: "Turnaround", value: "Minutes, not evenings" },
-      { label: "Outputs", value: "Resume + letter + post" },
-    ],
-    featured: true,
-    sortOrder: 10,
-  },
   {
     slug: "post-studio",
     title: "Post Studio",
@@ -250,45 +222,45 @@ export const projectSeed: Project[] = [
 
   // --- Graphic design & branding ---------------------------------------
   {
-    slug: "shorts-factory",
-    title: "Shorts Factory",
-    subtitle: "Desktop video editor that turns long footage into finished Reels and Shorts",
+    slug: "reels-studio",
+    title: "Reels Studio",
+    subtitle: "My Reels and Shorts app, already in daily use",
     category: "Social Media Automation",
     disciplines: ["Automation", "Editing", "Product", "Design"],
     summary:
-      "My own short-form editor: a native desktop app with 21 reel templates, local AI captions and cards, and one-click publishing to Instagram and YouTube.",
+      "My own short-form app, live and working: it turns long footage into finished Reels and Shorts with 21 brand templates, local AI caption cards and scheduled publishing to Instagram and YouTube.",
     description:
-      "Shorts Factory started as an Electron tool with seven reel layouts and grew into a native desktop editor built on a Rust NLE core. It has a real timeline, colour, keyframes, scopes and export, plus a template library for hooks, captions, tips, quotes, splits and end cards in each brand's colours. Local AI drafts the caption cards, and finished cuts publish straight to Instagram Reels and YouTube Shorts on a schedule.",
+      "Reels Studio is the app the K2 and JKR vertical content actually ships through today. It started as a tool with seven reel layouts and grew into a native desktop editor on a Rust NLE core (the Shorts Factory engine), with a real timeline, colour, keyframes, scopes and export. The template library covers hooks, captions, tips, quotes, splits and end cards in each brand's colours; local AI drafts the caption cards, and finished cuts publish straight to Instagram Reels and YouTube Shorts on a schedule.",
     role: "Product design, UI, build and the template system",
-    client: "K2 Digital Media",
+    client: "K2 Digital Media / JKR",
     year: "2025 - Present",
-    status: "In Development",
+    status: "Live",
     href: null,
     coverUrl: "/work/filmcraft-hero.webp",
     media: [
       image("/work/filmcraft-hero.webp", "Editor workspace: effect controls, program monitor, colour panel and multi-track timeline"),
+      image("/work/k2-reels.webp", "The reel templates in the K2 brand"),
+      image("/work/jkr-reels.webp", "The same templates re-skinned for JKR"),
       image("/work/filmcraft-timeline.webp", "Timeline with titles, B-roll, picture and audio tracks"),
       image("/work/filmcraft-color.webp", "Colour page with the grading controls"),
       image("/work/filmcraft-scopes.webp", "Scopes for exposure and colour checks"),
       image("/work/filmcraft-keyframes.webp", "Keyframe editing"),
       image("/work/filmcraft-effects.webp", "Effects browser"),
       image("/work/filmcraft-export.webp", "Export presets for Reels, Shorts and long-form"),
-      image("/work/k2-reels.webp", "The reel template set the app renders, shown in the K2 brand"),
-      image("/work/jkr-reels.webp", "The same templates re-skinned for JKR"),
     ],
     accent: "#00b4c8",
     stack: ["Rust", "Electron (v1)", "Local LLM", "FFmpeg", "Meta Graph API", "YouTube Data API"],
     highlights: [
+      "Working today: K2 and JKR Reels are cut, captioned and scheduled through it.",
       "21 reel templates with brand colourways and 9:16 safe zones built in.",
       "Local AI drafts hook and caption cards, so nothing leaves the machine.",
-      "Scheduled publishing to Instagram Reels and YouTube Shorts.",
     ],
     metrics: [
+      { label: "Status", value: "Live, in daily use" },
       { label: "Templates", value: "21 reel layouts" },
-      { label: "Publishing", value: "IG + YouTube" },
     ],
     featured: true,
-    sortOrder: 25,
+    sortOrder: 10,
   },
   {
     slug: "brand-system",
@@ -372,13 +344,13 @@ export const projectSeed: Project[] = [
   {
     slug: "web-ui-design",
     title: "Web & UI Design",
-    subtitle: "k2digitalmedia.ca, dev.kkvasan.ca and film.kkvasan.ca",
+    subtitle: "k2digitalmedia.ca, the K2 link hub and both portfolios",
     category: "Graphic Design & Branding",
     disciplines: ["UI Design", "UX", "Web Design", "Front-end"],
     summary:
-      "Three sites I designed and built: the K2 studio site, my developer portfolio and this film portfolio, each with its own visual language on a shared component approach.",
+      "Sites I designed and built: the K2 studio site and its link hub, my developer portfolio and this film portfolio, each with its own visual language.",
     description:
-      "The K2 Digital Media site sells studio services with a dark, teal-accented layout and a works library that feeds both K2 and my dev portfolio. The dev portfolio is a fast, content-first project index. This film site leads with motion: a projector hero, a filterable gallery and lightbox carousels. All three are responsive, built mobile-first, and run on Next.js and Supabase.",
+      "The K2 Digital Media site sells studio services with a dark, teal-accented layout and a works library that feeds both K2 and my dev portfolio. The K2 link hub turns one bio link into contact, quote and service routes. The dev portfolio uses a blueprint-style system with its own UI/UX panel. This film site uses a cinema-editorial system: film grain, serif italics, a Reels-style rail and a separate graphic design panel. All three are responsive, built mobile-first, and run on Next.js and Supabase.",
     role: "UI/UX designer and front-end developer",
     client: "K2 Digital Media / personal",
     year: "2024 - Present",
@@ -393,6 +365,8 @@ export const projectSeed: Project[] = [
       image("/work/ui-dev-home-mobile.webp", "dev.kkvasan.ca on mobile"),
       image("/work/ui-film-gallery-desktop.webp", "film.kkvasan.ca gallery with category filters"),
       image("/work/ui-film-home-mobile.webp", "film.kkvasan.ca on mobile"),
+      image("/work/ui-k2-links-mobile.webp", "K2 link hub at kkvasan.ca/k2 on a phone"),
+      image("/work/ui-k2-links-desktop.webp", "K2 link hub on desktop"),
     ],
     accent: "#00c896",
     stack: ["Next.js", "React", "Tailwind CSS", "Supabase"],
@@ -402,7 +376,7 @@ export const projectSeed: Project[] = [
       "One shared works library feeds the studio site and the dev portfolio.",
     ],
     metrics: [
-      { label: "Sites", value: "3 live" },
+      { label: "Sites", value: "4 live" },
       { label: "Stack", value: "Next.js + Supabase" },
     ],
     featured: false,
@@ -444,7 +418,7 @@ export const projectSeed: Project[] = [
     disciplines: ["VFX", "Compositing"],
     summary: "VFX project comped across After Effects, Nuke, and Resolve.",
     description:
-      "A shot-driven VFX piece built through the full comp chain — After Effects for motion, Nuke for the heavier integration work, Resolve for the finish.",
+      "A shot-driven VFX piece built through the full comp chain: After Effects for motion, Nuke for the heavier integration work, Resolve for the finish.",
     role: "VFX artist and compositor",
     client: "Personal",
     year: "2025",
@@ -492,7 +466,7 @@ export const projectSeed: Project[] = [
     summary:
       "A three-minute short film written, shot, and cut inside a 48-hour window.",
     description:
-      "Everything from concept to delivery in two days: script, shoot, edit, sound, and grade. The constraint is the point — it forces decisions that would otherwise take a week.",
+      "Everything from concept to delivery in two days: script, shoot, edit, sound, and grade. The constraint is the point: it forces decisions that would otherwise take a week.",
     role: "Director and editor",
     client: "Fanshawe College",
     year: "2025",
@@ -566,7 +540,7 @@ export const projectSeed: Project[] = [
     disciplines: ["3D", "Animation", "Game Art"],
     summary: "An original animation short modelled, rigged, and rendered in Blender.",
     description:
-      "A self-contained animated short built in Blender — modelling through to lighting and render, with the edit finished in post.",
+      "A self-contained animated short built in Blender, from modelling through to lighting and render, with the edit finished in post.",
     role: "3D artist and animator",
     client: "Personal",
     year: "2024",
@@ -598,8 +572,8 @@ export const projectSeed: Project[] = [
     href: null,
     coverUrl: null,
     media: [
-      video("https://www.youtube.com/watch?v=0UxmMgb5JFs", "Previz for VFX scene — Unreal Engine"),
-      video("https://www.youtube.com/watch?v=0YhnmqhebjY", "First previz project — Blender"),
+      video("https://www.youtube.com/watch?v=0UxmMgb5JFs", "Previz for VFX scene, Unreal Engine"),
+      video("https://www.youtube.com/watch?v=0YhnmqhebjY", "First previz project, Blender"),
     ],
     accent: "#7c2f2f",
     stack: ["Unreal Engine", "Blender"],
@@ -621,7 +595,7 @@ export const projectSeed: Project[] = [
     disciplines: ["Editing", "VFX", "Compositing"],
     summary: "Edited trailer with motion tracking, object replacement, and paint-outs.",
     description:
-      "A trailer cut for pace, with the VFX work sitting underneath it — tracked inserts, object replacement, and cleanup passes that keep the grade clean.",
+      "A trailer cut for pace, with the VFX work sitting underneath it: tracked inserts, object replacement, and cleanup passes that keep the grade clean.",
     role: "Editor and VFX artist",
     client: "Fanshawe College",
     year: "2025",
@@ -705,8 +679,8 @@ export const projectSeed: Project[] = [
     href: null,
     coverUrl: null,
     media: [
-      video("https://www.youtube.com/watch?v=mMN9-IlE1b4", "E03 — Death Bridge / பயனி"),
-      video("https://www.youtube.com/watch?v=R1Fep0fVkak", "E02 — Highway / நெடுஞ்சாலை"),
+      video("https://www.youtube.com/watch?v=mMN9-IlE1b4", "E03: Death Bridge / பயனி"),
+      video("https://www.youtube.com/watch?v=R1Fep0fVkak", "E02: Highway / நெடுஞ்சாலை"),
     ],
     accent: "#5e1f1f",
     stack: ["Premiere Pro", "Adobe Audition", "Photoshop"],
@@ -755,7 +729,7 @@ export const projectSeed: Project[] = [
     disciplines: ["Photography", "Colour"],
     summary: "Portrait and street work shot on the Alpha 7 and FX3.",
     description:
-      "Stills shot between projects — low-light portraiture and street frames graded with the same palette as the film work.",
+      "Stills shot between projects: low-light portraiture and street frames graded with the same palette as the film work.",
     role: "Photographer",
     client: "Personal",
     year: "2023 - Present",

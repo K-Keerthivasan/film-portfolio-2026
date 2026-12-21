@@ -9,14 +9,20 @@ import { getEmbedUrl, getThumbnail } from "@/lib/media";
 type MediaLightboxProps = {
   project: Project;
   onClose: () => void;
+  /** Item to open on, e.g. the tile clicked on the design wall. */
+  startIndex?: number;
 };
 
 /**
  * Project lightbox. One media item plays as a single showcase; several turn
  * into a carousel with arrows, dots, and left/right keyboard navigation.
  */
-export default function MediaLightbox({ project, onClose }: MediaLightboxProps) {
-  const [index, setIndex] = useState(0);
+export default function MediaLightbox({
+  project,
+  onClose,
+  startIndex = 0,
+}: MediaLightboxProps) {
+  const [index, setIndex] = useState(startIndex);
   const count = project.media.length;
 
   const go = useCallback(

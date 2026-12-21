@@ -9,7 +9,7 @@ type FeaturedWorkProps = {
   projects: Project[];
 };
 
-/** Featured row on the home page — same card + lightbox as the gallery. */
+/** Featured row on the home page: same card + lightbox as the gallery. */
 export default function FeaturedWork({ projects }: FeaturedWorkProps) {
   const [active, setActive] = useState<Project | null>(null);
 

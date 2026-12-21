@@ -1902,7 +1902,7 @@ button:focus-visible {
 }
 
 /* ---------------------------------------------------------------------------
-   Media cards — the gallery is the project section, so every project is a
+   Media cards: the gallery is the project section, so every project is a
    poster frame with a silent preview on hover and a lightbox on click.
    --------------------------------------------------------------------------- */
 .media-grid {
@@ -2120,7 +2120,7 @@ button:focus-visible {
 }
 
 /* ---------------------------------------------------------------------------
-   Lightbox — single showcase, or a carousel when a project has several items.
+   Lightbox: single showcase, or a carousel when a project has several items.
    --------------------------------------------------------------------------- */
 .lightbox {
   position: fixed;

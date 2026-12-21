@@ -5,7 +5,7 @@ import ExperienceRoadmap from "@/components/ExperienceRoadmap";
 import AboutBento from "@/components/AboutBento";
 import AboutPortrait from "@/components/AboutPortrait";
 import GearRack from "@/components/GearRack";
-import { resume } from "@/data/resume";
+import { K2_CONTACT_URL, resume } from "@/data/resume";
 import {
   Circle,
   Atom,
@@ -284,12 +284,16 @@ export default function AboutPage() {
         <section className="section-block animate-in contact-block">
           <div className="section-heading">
             <p className="eyebrow">Contact</p>
-            <h2 className="section-title">Let’s work together.</h2>
+            <h2 className="section-title">
+              Let’s work <em>together.</em>
+            </h2>
           </div>
           <div className="contact-card">
             <div className="contact-row">
-              <span>Email</span>
-              <a href={`mailto:${resume.contact.email}`}>{resume.contact.email}</a>
+              <span>Hire / enquiries</span>
+              <a href={K2_CONTACT_URL} target="_blank" rel="noreferrer">
+                Contact me through K2 Digital Media
+              </a>
             </div>
             <div className="contact-row">
               <span>Main Company</span>

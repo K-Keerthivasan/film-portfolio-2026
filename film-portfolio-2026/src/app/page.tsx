@@ -11,13 +11,17 @@ import ScrollAnimator from "@/components/ScrollAnimator";
 import DisciplineGrid from "@/components/DisciplineGrid";
 import FeaturedWork from "@/components/FeaturedWork";
 import ManagedPages from "@/components/ManagedPages";
-import { getFeaturedProjects, getManagedPages } from "@/lib/content";
-import { resume } from "@/data/resume";
+import UpcomingReels from "@/components/UpcomingReels";
+import DesignWall from "@/components/DesignWall";
+import { getManagedPages, getProjects } from "@/lib/content";
+import { DESIGN_CATEGORY } from "@/data/projects";
+import { upcoming } from "@/data/upcoming";
+import { K2_CONTACT_URL, resume } from "@/data/resume";
 import type { Metadata } from "next";
 
 const roles = [
   "Social Media Manager",
-  "Content Creator",
+  "Graphic Designer",
   "Video Editor",
   "VFX Artist",
   "Game Artist",
@@ -26,7 +30,7 @@ const roles = [
 export const metadata: Metadata = {
   title: "Home",
   description:
-    "Social media management, content and editing, VFX, real-time game art, and content automation by Keerthivasan.",
+    "Social media management, graphic design, content and editing, VFX, real-time game art, and content automation by Keerthivasan.",
   alternates: {
     canonical: "/",
   },
@@ -35,10 +39,16 @@ export const metadata: Metadata = {
 export const revalidate = 300;
 
 export default async function Home() {
-  const [featured, managedPages] = await Promise.all([
-    getFeaturedProjects(4),
+  const [projects, managedPages] = await Promise.all([
+    getProjects(),
     getManagedPages(),
   ]);
+
+  // Graphic design gets its own panel, so keep it out of the featured row.
+  const designProjects = projects.filter((project) => project.category === DESIGN_CATEGORY);
+  const otherProjects = projects.filter((project) => project.category !== DESIGN_CATEGORY);
+  const featuredPool = otherProjects.filter((project) => project.featured);
+  const featured = (featuredPool.length ? featuredPool : otherProjects).slice(0, 4);
 
   return (
     <div className="page home-page">
@@ -52,10 +62,10 @@ export default async function Home() {
 
           <section className="hero animate-in">
             <div className="hero-left">
-              <p className="eyebrow">Content · Social · VFX · Real-Time</p>
+              <p className="eyebrow">Content · Social · Design · VFX</p>
               <h1 className="hero-title">
                 {resume.name}
-                <span className="hero-title-accent">Studio</span>
+                <span className="hero-title-accent">Studio, one person deep.</span>
               </h1>
 
               <div className="role-strip">
@@ -81,7 +91,7 @@ export default async function Home() {
                   rel="noreferrer"
                 >
                   <Clapperboard className="icon icon-sm" aria-hidden="true" />
-                  Play Demo Reel
+                  Play demo reel
                   <span className="play-circle" aria-hidden="true">
                     <span className="play-triangle" />
                   </span>
@@ -90,7 +100,9 @@ export default async function Home() {
 
               <div className="hero-strip">
                 <span>{resume.contact.location}</span>
-                <span>Available for freelance + studio work</span>
+                <a href={K2_CONTACT_URL} target="_blank" rel="noreferrer">
+                  Available for work via K2 Digital Media
+                </a>
                 <span>2026</span>
               </div>
             </div>
@@ -117,8 +129,8 @@ export default async function Home() {
                 <div className="stat-card glass-panel">
                   <Workflow className="icon icon-sm" aria-hidden="true" />
                   <div>
-                    <p className="stat-label">Automation</p>
-                    <p className="stat-value">Resume Studio + Post Studio</p>
+                    <p className="stat-label">Automation, live</p>
+                    <p className="stat-value">Reels Studio + Post Studio</p>
                   </div>
                 </div>
               </div>
@@ -128,8 +140,26 @@ export default async function Home() {
           <section className="section-block animate-in">
             <div className="section-heading split">
               <div>
-                <p className="eyebrow">What I Do</p>
-                <h2 className="section-title">Five disciplines, one pipeline.</h2>
+                <p className="eyebrow">Coming soon</p>
+                <h2 className="section-title">
+                  Up <em>next.</em>
+                </h2>
+              </div>
+              <p className="section-note">
+                What is in the edit, in development or about to launch. Swipe
+                through it like a Reels feed.
+              </p>
+            </div>
+            <UpcomingReels items={upcoming} />
+          </section>
+
+          <section className="section-block animate-in">
+            <div className="section-heading split">
+              <div>
+                <p className="eyebrow">What I do</p>
+                <h2 className="section-title">
+                  Five disciplines, <em>one pipeline.</em>
+                </h2>
               </div>
               <p className="section-note">
                 Most briefs need a strategist, an editor, a compositor, and
@@ -143,22 +173,10 @@ export default async function Home() {
           <section className="section-block animate-in">
             <div className="section-heading split">
               <div>
-                <p className="eyebrow">Social Media Management</p>
-                <h2 className="section-title">Pages I run.</h2>
-              </div>
-              <p className="section-note">
-                Live accounts I manage end to end — content calendar, creative,
-                publishing, and the analytics that shape the next batch.
-              </p>
-            </div>
-            <ManagedPages pages={managedPages} />
-          </section>
-
-          <section className="section-block animate-in">
-            <div className="section-heading split">
-              <div>
                 <p className="eyebrow">Featured</p>
-                <h2 className="section-title">Selected work.</h2>
+                <h2 className="section-title">
+                  Selected <em>work.</em>
+                </h2>
               </div>
               <Link className="button ghost" href="/gallery">
                 Open the gallery
@@ -168,34 +186,66 @@ export default async function Home() {
             <FeaturedWork projects={featured} />
           </section>
 
+          {designProjects.length > 0 ? (
+            <section className="section-block animate-in">
+              <div className="section-heading split">
+                <div>
+                  <p className="eyebrow">Graphic design</p>
+                  <h2 className="section-title">
+                    Made for print, <em>feeds and screens.</em>
+                  </h2>
+                </div>
+                <p className="section-note">
+                  Brand systems, social templates and campaign concepts. The
+                  full panel has every piece.
+                </p>
+              </div>
+              <div className="design-panel compact">
+                <DesignWall projects={designProjects} limit={4} />
+                <div className="design-panel-foot">
+                  <span>Brands, layouts and campaigns.</span>
+                  <Link className="button ghost" href="/design">
+                    Open the design panel
+                    <ArrowUpRight className="icon icon-sm" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </section>
+          ) : null}
+
           <section className="section-block animate-in">
             <div className="section-heading split">
               <div>
-                <h2 className="section-title">K2 Digital Media</h2>
+                <p className="eyebrow">Social media management</p>
+                <h2 className="section-title">
+                  Pages <em>I run.</em>
+                </h2>
               </div>
               <p className="section-note">
-                Check out my main company website for the latest work, services,
-                and updates.
+                Live accounts I manage end to end: content calendar, creative,
+                publishing, and the analytics that shape the next batch.
               </p>
             </div>
-            <div className="cta-card">
-              <div>
-                <p className="cta-title">Explore the full studio portfolio.</p>
-                <p className="cta-note">
-                  Campaigns, reels, and production services built for brands and
-                  creators.
-                </p>
-              </div>
-              <a
-                className="button primary"
-                href={resume.links.website}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Check out my main company website
-                <ArrowUpRight className="icon icon-sm" aria-hidden="true" />
-              </a>
+            <ManagedPages pages={managedPages} />
+          </section>
+
+          <section className="cta-card animate-in">
+            <div>
+              <p className="cta-title">Work with me through K2 Digital Media.</p>
+              <p className="cta-note">
+                Campaigns, Reels, brand design and production for brands and
+                creators. Every project is booked through my studio.
+              </p>
             </div>
+            <a
+              className="button primary"
+              href={K2_CONTACT_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Contact K2 Digital Media
+              <ArrowUpRight className="icon icon-sm" aria-hidden="true" />
+            </a>
           </section>
         </main>
       </ScrollAnimator>

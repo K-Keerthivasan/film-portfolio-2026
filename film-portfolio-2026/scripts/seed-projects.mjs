@@ -34,7 +34,7 @@ for (const file of [".env.local", ".env"]) {
       process.env[key] = rawValue.replace(/^["']|["']$/g, "").trim();
     }
   } catch {
-    // file absent — fine, fall through to real env vars
+    // file absent: fine, fall through to real env vars
   }
 }
 
@@ -113,7 +113,7 @@ function explain(error, status) {
     error?.message ||
     error?.details ||
     error?.hint ||
-    `HTTP ${status} — ${JSON.stringify(error)}`
+    `HTTP ${status}: ${JSON.stringify(error)}`
   );
 }
 

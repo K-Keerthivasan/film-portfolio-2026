@@ -12,7 +12,7 @@ type AboutPortraitProps = {
 /**
  * Portrait for the About page, framed like a film still.
  *
- * The source is pre-cropped to 4:5 so it fills the frame exactly — see
+ * The source is pre-cropped to 4:5 so it fills the frame exactly; see
  * public/images/README.md. A placeholder card sits behind the photo so the
  * layout still reads if the file is ever missing.
  */

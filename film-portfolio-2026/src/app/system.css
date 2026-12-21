@@ -1,0 +1,741 @@
+/* ==========================================================================
+   UI system v2: "cinema editorial"
+   --------------------------------------------------------------------------
+   Loaded after globals.css (see layout.tsx), so these rules win on equal
+   specificity. globals.css holds layout and component structure; this file
+   holds the look: tokens, type, frames, buttons and the newer sections
+   (upcoming reels rail, graphic design panel).
+
+   Type: Bebas Neue for titles, Instrument Serif italic for the one emphasised
+   word (<em> inside a title), JetBrains Mono for labels and metadata,
+   Manrope for reading text.
+   ========================================================================== */
+
+:root {
+  --bg: #0b0a09;
+  --bg-strong: #11100e;
+  --surface: #161412;
+  --surface-2: #1e1b18;
+  --ink: #f2ece3;
+  --muted: #a89f94;
+  --accent: #ff4632;
+  --accent-soft: #ff8a7a;
+  --amber: #f5b841;
+  --border: rgba(242, 236, 227, 0.1);
+  --line-strong: rgba(242, 236, 227, 0.24);
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  --radius-lg: 14px;
+  --radius-md: 8px;
+  --radius-sm: 4px;
+  --serif: var(--font-serif, "Instrument Serif", Georgia, serif);
+  --mono: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  --design-bg: #2b1508;
+  --design-ink: #f3e4cf;
+}
+
+body {
+  background: radial-gradient(120% 80% at 50% 0%, #1a1310 0%, var(--bg) 55%, #070605 100%);
+}
+
+/* Film grain over everything. Pointer-events off so it never blocks a click. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* The lava shader stays as ambient light, just quieter. */
+.lava-bg {
+  opacity: 0.45;
+}
+
+::selection {
+  background: var(--accent);
+  color: #140605;
+}
+
+/* --- Type ---------------------------------------------------------------- */
+
+h1 em,
+h2 em,
+h3 em,
+.section-title em,
+.page-title em,
+.hero-title-accent {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--accent-soft);
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.section-title {
+  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+}
+
+.page-title {
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+}
+
+.hero-title {
+  font-size: clamp(4rem, 12vw, 9rem);
+  line-height: 0.84;
+  letter-spacing: 0;
+}
+
+.hero-title-accent {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1;
+  margin-top: 6px;
+}
+
+.section-note,
+.page-summary,
+.hero-summary {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.stat-label,
+.hero-strip,
+.media-card-category,
+.media-card-foot,
+.managed-platform,
+.discipline-label,
+.footer-label,
+.filter-pill,
+.role-chip,
+.nav-links {
+  font-family: var(--mono);
+}
+
+/* --- Nav ----------------------------------------------------------------- */
+
+.sticky-nav {
+  background: rgba(11, 10, 9, 0.72);
+  backdrop-filter: blur(18px) saturate(1.2);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+}
+
+.brand-dot,
+.rec-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(255, 70, 50, 0.6);
+  animation: rec 1.6s ease-in-out infinite;
+  display: inline-block;
+  flex: none;
+}
+
+@keyframes rec {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 70, 50, 0.55); opacity: 1; }
+  50% { box-shadow: 0 0 0 6px rgba(255, 70, 50, 0); opacity: 0.55; }
+}
+
+.nav-links {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  gap: 4px;
+}
+
+.nav-link {
+  border-radius: var(--radius-sm);
+  position: relative;
+}
+
+.nav-link:hover {
+  border-color: transparent;
+  color: var(--ink);
+  background: rgba(242, 236, 227, 0.05);
+}
+
+.nav-link.is-active {
+  color: var(--ink);
+}
+
+.nav-link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #140605;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(255, 70, 50, 0.3);
+}
+
+.nav-social {
+  border-radius: var(--radius-sm);
+}
+
+.nav-social:hover {
+  border-color: var(--accent);
+}
+
+/* --- Buttons --------------------------------------------------------------- */
+
+.button {
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 14px 20px;
+}
+
+.button.primary {
+  background: var(--accent);
+  color: #140605;
+  box-shadow: 0 16px 36px rgba(255, 70, 50, 0.22);
+}
+
+.button.primary:hover {
+  box-shadow: 0 20px 44px rgba(255, 70, 50, 0.36);
+}
+
+.button.ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+}
+
+.button.ghost:hover {
+  border-color: var(--ink);
+}
+
+.play-triangle {
+  border-left-color: var(--ink);
+}
+
+.play-circle {
+  background: rgba(255, 70, 50, 0.9);
+}
+
+/* --- Frames: one card language for every panel ------------------------------ */
+
+.stat-card,
+.discipline-card,
+.managed-card,
+.media-card,
+.cta-card,
+.bento-card,
+.highlight-card,
+.capability-card,
+.contact-card,
+.story-card,
+.editing-card,
+.tool-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(242, 236, 227, 0.04), rgba(242, 236, 227, 0.012));
+  box-shadow: none;
+  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.discipline-card:hover,
+.managed-card:hover,
+.media-card:hover,
+.bento-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-3px);
+}
+
+.stat-card.glass-panel {
+  background: rgba(11, 10, 9, 0.55);
+  border-color: var(--border);
+}
+
+/* Corner registration marks on the big call-to-action frames. */
+.cta-card {
+  position: relative;
+  padding: 32px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) top left / 18px 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top left / 1px 18px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 18px 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 1px 18px no-repeat,
+    linear-gradient(120deg, rgba(255, 70, 50, 0.1), rgba(242, 236, 227, 0.02));
+}
+
+.cta-title {
+  font-family: var(--font-display, "Bebas Neue", sans-serif);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.role-chip,
+.filter-pill,
+.badge,
+.service-chip {
+  border-radius: var(--radius-sm);
+}
+
+.filter-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #140605;
+}
+
+/* Media cards: letterboxed frame, poster pushes in on hover. */
+.media-card-frame {
+  border-radius: var(--radius-sm);
+}
+
+.media-card-poster {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s ease;
+  filter: saturate(0.92);
+}
+
+.media-card:hover .media-card-poster {
+  transform: scale(1.05);
+  filter: saturate(1.05);
+}
+
+.media-card-title {
+  font-family: var(--font-display, "Bebas Neue", sans-serif);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.media-card-status,
+.media-card-count {
+  font-family: var(--mono);
+  border-radius: var(--radius-sm);
+}
+
+/* --- Upcoming reels rail ------------------------------------------------- */
+
+/* Grid children default to min-width: auto, so a wide scroller would push the
+   whole page sideways. min-width: 0 lets the rail scroll inside its column. */
+.section-block > *,
+.reel-rail-wrap {
+  min-width: 0;
+}
+
+.reel-rail-wrap {
+  position: relative;
+}
+
+.reel-rail-controls {
+  position: absolute;
+  top: -64px;
+  right: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.rail-arrow {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.rail-arrow:hover {
+  border-color: var(--accent);
+  background: rgba(255, 70, 50, 0.1);
+}
+
+.reel-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(220px, 24vw, 270px);
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+.reel-tile {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  scroll-snap-align: start;
+  background: var(--surface);
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s ease;
+}
+
+.reel-tile:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+}
+
+.reel-tile-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reel-tile:hover .reel-tile-poster {
+  transform: scale(1.06);
+}
+
+.reel-tile-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0.1) 45%, rgba(8, 6, 5, 0.94) 82%);
+}
+
+.reel-tile-bars {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 4px;
+}
+
+.reel-tile-bars span {
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.reel-tile-bars span.on {
+  background: #fff;
+}
+
+.reel-tile-status {
+  position: absolute;
+  top: 26px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(8, 6, 5, 0.7);
+  backdrop-filter: blur(8px);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.reel-tile-body {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.reel-tile-meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.reel-tile-title {
+  font-family: var(--font-display, "Bebas Neue", sans-serif);
+  font-size: 30px;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+}
+
+.reel-tile-blurb {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(242, 236, 227, 0.78);
+}
+
+.reel-tile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* --- Graphic design panel ----------------------------------------------- */
+
+.design {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 56px;
+}
+
+.design-hero {
+  display: grid;
+  gap: 20px;
+  max-width: 860px;
+}
+
+.design-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.design-stats strong {
+  display: block;
+  font-family: var(--font-display, "Bebas Neue", sans-serif);
+  font-size: 44px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink);
+  line-height: 1;
+}
+
+/* The panel breaks out of the dark site palette on purpose: warm paper-on-
+   chocolate reads as a print portfolio, which is what graphic design is. */
+.design-panel {
+  background: var(--design-bg);
+  color: var(--design-ink);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 4vw, 56px);
+  box-shadow: var(--shadow);
+}
+
+.design-panel.compact {
+  padding: clamp(20px, 3vw, 40px);
+}
+
+/* Masonry via CSS columns: tiles keep their natural height, so a tall phone
+   screenshot and a wide billboard sit together without grid-row gaps. */
+.design-wall {
+  columns: 2;
+  column-gap: clamp(20px, 3vw, 44px);
+}
+
+.design-wall > .design-tile {
+  break-inside: avoid;
+  margin-bottom: clamp(36px, 5vw, 64px);
+  width: 100%;
+}
+
+.design-tile {
+  display: grid;
+  gap: 14px;
+  text-align: left;
+  color: inherit;
+}
+
+.design-tile-title {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  line-height: 1.05;
+  color: var(--design-ink);
+}
+
+.design-tile-frame {
+  display: block;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.25);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+}
+
+.design-tile-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.design-tile:hover .design-tile-frame img {
+  transform: scale(1.035);
+}
+
+.design-tile-meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(243, 228, 207, 0.6);
+}
+
+.design-panel-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: clamp(56px, 8vw, 110px);
+  padding-top: 24px;
+  border-top: 1px solid rgba(243, 228, 207, 0.18);
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+}
+
+.design-panel .button.ghost {
+  border-color: rgba(243, 228, 207, 0.4);
+  color: var(--design-ink);
+}
+
+/* --- Footer --------------------------------------------------------------- */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.4));
+}
+
+.footer-hire {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.footer-big {
+  font-family: var(--font-display, "Bebas Neue", sans-serif);
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  line-height: 0.9;
+}
+
+.footer-big em {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--accent-soft);
+}
+
+@media (max-width: 760px) {
+  .design-wall {
+    columns: 1;
+  }
+
+  .reel-rail-controls {
+    display: none;
+  }
+
+  .nav-cta span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after,
+  .brand-dot,
+  .rec-dot {
+    animation: none;
+  }
+}
+
+/* Phone nav: one swipeable row of links and the K2 button. The social icons
+   are in the footer, so they drop out here to keep the bar short. */
+@media (max-width: 760px) {
+  .nav-inner {
+    gap: 10px;
+  }
+
+  .nav-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links .nav-link {
+    flex: 0 0 auto;
+  }
+
+  .nav-social {
+    display: none;
+  }
+}

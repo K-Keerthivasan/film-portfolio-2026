@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Instagram, Video, Youtube } from "lucide-react";
-import { resume } from "@/data/resume";
+import { ArrowUpRight, Instagram, Video, Youtube } from "lucide-react";
+import { K2_CONTACT_URL, K2_LINKS_URL, resume } from "@/data/resume";
 
 const socials = [
   { href: resume.links.vimeo, label: "Vimeo", Icon: Video },
@@ -13,18 +13,21 @@ export default function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-cta">
-          <div className="footer-brand">
-            <span className="brand-dot" aria-hidden="true" />
-            <span>{resume.name}</span>
-          </div>
-          <p className="footer-tagline">
-            Social media management, content and editing, VFX, real-time art,
-            and the automation that ships it.
+          {/* Availability and enquiries are handled by the studio. */}
+          <span className="footer-hire">
+            <span className="rec-dot" aria-hidden="true" />
+            Available for work through K2 Digital Media
+          </span>
+          <p className="footer-big">
+            Got a brief? <em>Let&apos;s make it.</em>
           </p>
-          <div className="footer-links">
-            <a href={`mailto:${resume.contact.email}`}>{resume.contact.email}</a>
-            <a href={resume.links.website} target="_blank" rel="noreferrer">
-              {resume.links.website}
+          <div className="button-row">
+            <a className="button primary" href={K2_CONTACT_URL} target="_blank" rel="noreferrer">
+              Contact K2 Digital Media
+              <ArrowUpRight className="icon icon-sm" aria-hidden="true" />
+            </a>
+            <a className="button ghost" href={K2_LINKS_URL} target="_blank" rel="noreferrer">
+              All K2 links
             </a>
           </div>
         </div>
@@ -33,13 +36,19 @@ export default function SiteFooter() {
           <div className="footer-col">
             <p className="footer-label">Studio</p>
             <p className="footer-text">{resume.contact.location}</p>
-            <p className="footer-text">Available for freelance + studio</p>
+            <a className="footer-text" href={resume.links.website} target="_blank" rel="noreferrer">
+              k2digitalmedia.ca
+            </a>
           </div>
           <div className="footer-col">
             <p className="footer-label">Explore</p>
             <div className="footer-links">
+              <Link href="/gallery">Work</Link>
+              <Link href="/design">Graphic Design</Link>
               <Link href="/about">About</Link>
-              <Link href="/gallery">Gallery</Link>
+              <a href="https://dev.kkvasan.ca" target="_blank" rel="noreferrer">
+                Dev portfolio
+              </a>
             </div>
           </div>
           <div className="footer-col">

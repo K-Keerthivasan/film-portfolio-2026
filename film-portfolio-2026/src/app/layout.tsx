@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Manrope } from "next/font/google";
+import { Bebas_Neue, Instrument_Serif, JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
+// UI system v2 (tokens, frames, new sections). Must load after globals.css.
+import "./system.css";
 import AppShell from "@/components/AppShell";
 import { resume } from "@/data/resume";
 
@@ -13,6 +15,18 @@ const siteAlternates = ["https://film.kkvasan.com"];
 
 const manrope = Manrope({
   variable: "--font-body",
+  subsets: ["latin"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
 });
 
@@ -146,7 +160,9 @@ export default function RootLayout({
           <link key={href} rel="alternate" href={href} />
         ))}
       </head>
-      <body className={`${manrope.variable} ${bebasNeue.variable}`}>
+      <body
+        className={`${manrope.variable} ${bebasNeue.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

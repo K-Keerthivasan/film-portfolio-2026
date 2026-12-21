@@ -44,7 +44,7 @@ const storyNodes = [
     ],
   },
   {
-    title: "Game Development – Advance Programming",
+    title: "Game Development: Advanced Programming",
     subtitle: "Fanshawe College, Downtown London, ON, Canada",
     date: "2023 - 2024",
     points: [
