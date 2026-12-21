@@ -18,6 +18,7 @@ export const PROJECT_CATEGORIES = [
   "VFX & Post",
   "Game & Real-Time",
   "Graphic Design & Branding",
+  "Web Design",
   "Photography",
 ] as const;
 

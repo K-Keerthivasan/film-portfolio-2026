@@ -1,4 +1,5 @@
 import { getSupabase } from "@/lib/supabase";
+import { getK2Works } from "@/lib/k2Works";
 import {
   managedPageSeed,
   projectSeed,
@@ -100,7 +101,14 @@ function toManagedPage(row: ManagedPageRow): ManagedPage {
 const bySortOrder = <T extends { sortOrder: number }>(a: T, b: T) =>
   a.sortOrder - b.sortOrder;
 
+/** This site's own projects plus K2 Digital Media's library, without duplicates. */
 export async function getProjects(): Promise<Project[]> {
+  const [own, k2] = await Promise.all([getOwnProjects(), getK2Works()]);
+  const slugs = new Set(own.map((project) => project.slug));
+  return [...own, ...k2.filter((project) => !slugs.has(project.slug))];
+}
+
+async function getOwnProjects(): Promise<Project[]> {
   const supabase = getSupabase();
   if (!supabase) return [...projectSeed].sort(bySortOrder);
 
