@@ -74,8 +74,7 @@ export default async function GalleryPage({ searchParams }: GalleryPageProps) {
             <p className="page-summary">
               Films, VFX and compositing, real-time and game art, social
               campaigns, and the automation apps behind them. Click any card to
-              play the reel or step through the shots. Click any card to play
-              the reel or step through the shots.
+              play the reel or step through the shots.
             </p>
           </section>
 
