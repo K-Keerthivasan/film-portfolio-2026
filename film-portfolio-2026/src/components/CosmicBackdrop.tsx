@@ -24,6 +24,46 @@ const vertex = /* glsl */ `
   }
 `;
 
+// Constellations as star-chart figures: points (roughly to scale) and the
+// lines joining them. Turned into GLSL below, since GLSL ES 1.0 has no
+// constant arrays.
+type Figure = { origin: string; stars: [number, number][]; lines: [number, number][] };
+const FIGURES: Figure[] = [
+  {
+    // Big Dipper, top centre.
+    origin: "vec2(-0.16 * fit, 0.37)",
+    stars: [[0, 0], [0.09, 0.01], [0.17, -0.01], [0.24, -0.03], [0.27, -0.1], [0.37, -0.11], [0.38, -0.03]],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]],
+  },
+  {
+    // Cassiopeia, lower right.
+    origin: "vec2(0.5 * uAspect - 0.42 * fit, -0.24)",
+    stars: [[0, 0], [0.06, -0.07], [0.12, -0.02], [0.18, -0.08], [0.25, -0.03]],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4]],
+  },
+  {
+    // Orion, centre.
+    origin: "vec2(-0.02 * uAspect, 0.02)",
+    stars: [[0, 0], [0.14, 0.02], [0.05, -0.1], [0.07, -0.105], [0.09, -0.11], [0, -0.22], [0.15, -0.2], [0.07, 0.06]],
+    lines: [[0, 7], [7, 1], [0, 2], [1, 4], [2, 3], [3, 4], [2, 5], [4, 6]],
+  },
+];
+
+const constellationGlsl = FIGURES.map((figure, k) => {
+  const pt = (i: number) =>
+    `(o${k} + vec2(${figure.stars[i][0].toFixed(3)}, ${figure.stars[i][1].toFixed(3)}) * 0.9 * fit)`;
+  const lines = figure.lines.map(([a, b]) => `      ln = max(ln, segLine(p, ${pt(a)}, ${pt(b)}));`).join("\n");
+  const stars = figure.stars.map((_, i) => `      st += exp(-length(p - ${pt(i)}) * 330.0);`).join("\n");
+  return `    {
+      vec2 o${k} = ${figure.origin} + par * 0.8;
+      float ln = 0.0, st = 0.0;
+${lines}
+${stars}
+      float show = smoothstep(0.1, 0.7, 0.5 + 0.5 * sin(uTime * 0.12 + ${(k * 2.1).toFixed(1)}));
+      col += vec3(0.75, 0.82, 1.0) * ln * (0.25 + show * 0.75) * 0.42 + vec3(1.0, 0.92, 0.85) * st * (0.35 + show * 0.5);
+    }`;
+}).join("\n");
+
 const fragment = /* glsl */ `
   uniform float uTime;
   uniform float uAspect;
@@ -39,19 +79,30 @@ const fragment = /* glsl */ `
   }
   float fbm(vec2 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { v += a * noise(p); p *= 2.03; a *= 0.5; } return v; }
 
+  // A thin, softly dashed line from a to b, for the constellation figures.
+  float segLine(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a, ba = b - a;
+    float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+    float d = length(pa - ba * h);
+    float dash = 0.55 + 0.45 * step(0.5, fract(h * length(ba) * 90.0));
+    // Leave a small gap at each end so the lines don't touch the stars.
+    float ends = smoothstep(0.0, 0.08, h) * smoothstep(1.0, 0.92, h);
+    return smoothstep(0.0022, 0.0, d) * dash * ends;
+  }
+
   // Sparse twinkling stars.
   vec3 stars(vec2 p) {
     vec3 c = vec3(0.0);
-    for (int l = 0; l < 2; l++) {
-      float sc = l == 0 ? 90.0 : 190.0;
+    for (int l = 0; l < 3; l++) {
+      float sc = l == 0 ? 70.0 : l == 1 ? 150.0 : 300.0;
       vec2 g = p * sc;
       vec2 id = floor(g);
       float h = hash(id + float(l) * 17.0);
-      if (h > 0.965) {
+      if (h > (l == 2 ? 0.9 : 0.94)) {
         vec2 o = vec2(hash(id + 3.1), hash(id + 7.7)) - 0.5;
         float d = length(fract(g) - 0.5 - o * 0.6);
         float tw = 0.6 + 0.4 * sin(uTime * (1.0 + h * 3.0) + h * 40.0);
-        float b = smoothstep(0.09, 0.0, d) * tw * (l == 0 ? 0.9 : 0.5);
+        float b = smoothstep(l == 0 ? 0.12 : 0.09, 0.0, d) * tw * (l == 0 ? 1.0 : l == 1 ? 0.6 : 0.35);
         c += b * mix(vec3(1.0, 0.82, 0.7), vec3(0.75, 0.85, 1.0), hash(id + 1.3));
       }
     }
@@ -73,6 +124,30 @@ const fragment = /* glsl */ `
     // Lensing: pull background coordinates towards the hole.
     vec2 lp = p - q * (R * R * 2.2) / max(r * r, R * R * 0.6);
     vec3 col = stars(lp + par * 0.5);
+
+    // A faint Milky Way band running corner to corner, thick with tiny stars.
+    float bandY = dot(lp, normalize(vec2(-0.45, 1.0)));
+    float milky = exp(-bandY * bandY * 26.0) * (0.4 + 0.8 * fbm(lp * 5.0 + 3.0));
+    col += vec3(0.55, 0.42, 0.4) * milky * 0.16;
+    col += stars(lp * 1.9 + 7.0) * milky * 1.3;
+
+    // A spiral galaxy, tilted, turning very slowly, upper left.
+    vec2 gc = vec2(-0.5 * uAspect + 0.36 * fit, 0.27) + par * 0.7;
+    vec2 g = p - gc;
+    g = mat2(0.86, 0.5, -0.5, 0.86) * g;           // rotate the disk
+    g.y /= 0.42;                                    // and tilt it towards us
+    float gr = length(g) / fit;
+    float ga = atan(g.y, g.x) - uTime * 0.012;
+    float arms = 0.5 + 0.5 * cos(2.0 * (ga - log(gr + 0.001) * 2.2));
+    arms = pow(arms, 2.4) * fbm(g * 30.0 / fit + 1.0);
+    float gdisk = exp(-gr * 8.0);
+    vec3 galaxy = vec3(0.6, 0.72, 1.0) * arms * gdisk * 1.4      // blue young arms
+                + vec3(1.0, 0.78, 0.55) * exp(-gr * 30.0) * 1.2;  // warm bulge
+    galaxy += vec3(0.9, 0.4, 0.5) * step(0.86, fbm(g * 70.0 / fit)) * arms * gdisk * 0.8; // pink nebulae
+    col += galaxy * 0.95;
+
+    // Constellations, each fading in and out on its own slow cycle.
+${constellationGlsl}
 
     // Faint nebula dust, warm, drifting.
     float neb = fbm(lp * 2.2 + vec2(uTime * 0.01, 0.0));
