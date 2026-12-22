@@ -140,13 +140,13 @@ export default async function Home() {
           <section className="section-block animate-in">
             <div className="section-heading split">
               <div>
-                <p className="eyebrow">Coming soon</p>
+                <p className="eyebrow">In rotation</p>
                 <h2 className="section-title">
-                  Up <em>next.</em>
+                  Running <em>now.</em>
                 </h2>
               </div>
               <p className="section-note">
-                What is in the edit, in development or about to launch. Swipe
+                The tools and series I am shipping with right now. Swipe
                 through it like a Reels feed.
               </p>
             </div>

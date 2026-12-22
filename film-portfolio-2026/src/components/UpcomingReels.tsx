@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { UpcomingItem } from "@/data/upcoming";
 
 /**
- * "Coming soon" rail styled like a Reels feed: 9:16 tiles with story-style
+ * "In rotation" rail styled like a Reels feed: 9:16 tiles with story-style
  * progress bars, scroll-snapped so a swipe on a phone lands on a whole tile.
  */
 export default function UpcomingReels({ items }: { items: UpcomingItem[] }) {

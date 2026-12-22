@@ -263,6 +263,37 @@ export const projectSeed: Project[] = [
     sortOrder: 10,
   },
   {
+    slug: "k2-cut",
+    title: "K2 Cut",
+    subtitle: "Auto-tightens talking-head video",
+    category: "Social Media Automation",
+    disciplines: ["Editing", "Automation", "Captions"],
+    summary:
+      "My tool for talking-head edits: it cuts silences and filler words, burns in styled captions and reframes to 9:16, then hands the cut to DaVinci Resolve for finishing.",
+    description:
+      "K2 Cut does the first pass of a talking-head edit for me. It transcribes the footage locally with faster-whisper, finds safe silence and filler cuts (um, uh, like, you know), lets me review every cut, then renders a tight MP4 with styled captions and optional 9:16 or 1:1 reframes. An FCPXML export opens the same cut in DaVinci Resolve for grading and finishing. It also carries K2 Reels, the template-driven reel generator with JKR and K2 Digital Media branding.",
+    role: "Design and build",
+    client: "K2 Digital Media / JKR",
+    year: "2025 - Present",
+    status: "Live",
+    href: null,
+    coverUrl: "/work/k2-cut.webp",
+    media: [image("/work/k2-cut.webp", "K2 Cut running: transcript, filler cuts and captioned 9:16 export")],
+    accent: "#ff4632",
+    stack: ["Python", "faster-whisper", "FFmpeg", "Docker", "DaVinci Resolve"],
+    highlights: [
+      "Silences and filler words removed automatically, with a review step before export.",
+      "Styled captions burned in, with 9:16 and 1:1 reframes for Reels and Shorts.",
+      "FCPXML hand-off so the cut finishes in DaVinci Resolve.",
+    ],
+    metrics: [
+      { label: "Status", value: "Live, in use" },
+      { label: "Output", value: "MP4 + FCPXML" },
+    ],
+    featured: false,
+    sortOrder: 15,
+  },
+  {
     slug: "brand-system",
     title: "K2 x JKR Brand System",
     subtitle: "One design system, two brands, every social format",
