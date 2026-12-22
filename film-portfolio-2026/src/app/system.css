@@ -1117,3 +1117,268 @@ h3 em,
   .lb-feed { padding: 20px 14px; }
   .lb-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px; }
 }
+
+
+/* --- Nav v3: edit timeline -------------------------------------------------
+   The page links are four clips on a track. A playhead marks the page you are
+   on and moves through its clip as you scroll (the --head custom property,
+   0 to 1 across the track, is set inline by StickyNav). */
+
+.fn-tl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.fn-tl-transport {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.fn-tl-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.fn-tl-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.fn-tl-btn.is-play {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #120806;
+}
+
+.fn-tl-btn.is-play:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+  color: #120806;
+}
+
+.fn-tl-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.fn-tl-tc {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 4px;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.35);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.fn-tl-tc i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: fn-rec 1.6s steps(2) infinite;
+}
+
+@keyframes fn-rec {
+  50% { opacity: 0.2; }
+}
+
+.fn-tl-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #0e0d0b;
+}
+
+.fn-tl-track.is-full {
+  height: 48px;
+  padding: 14px 3px 3px;
+}
+
+/* Ruler: major tick every clip quarter, minor ticks between. */
+.fn-tl-ruler {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 11px;
+  border-bottom: 1px solid var(--border);
+  background:
+    repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 6.25%) 0 100% / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, rgba(242, 236, 227, 0.12) 0 1px, transparent 1px 1.5625%) 0 100% / 100% 3px no-repeat;
+  pointer-events: none;
+}
+
+.fn-tl-clip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+  padding: 0 8px 3px;
+  border: 1px solid rgba(242, 236, 227, 0.08);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #1d1a17, #161411);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--muted);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+/* Film-strip sprocket holes along the clip's bottom edge. */
+.fn-tl-clip::after {
+  content: "";
+  position: absolute;
+  inset: auto 4px 2px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, rgba(242, 236, 227, 0.14) 0 4px, transparent 4px 9px);
+  pointer-events: none;
+}
+
+.fn-tl-clip small {
+  flex: none;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  color: rgba(168, 159, 148, 0.7);
+}
+
+.fn-tl-clip span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fn-tl-clip:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.fn-tl-clip[aria-current="page"] {
+  color: var(--ink);
+  border-color: rgba(255, 70, 50, 0.55);
+  background: linear-gradient(180deg, rgba(255, 70, 50, 0.28), rgba(255, 70, 50, 0.12));
+}
+
+.fn-tl-clip[aria-current="page"] small {
+  color: var(--accent-soft);
+}
+
+.fn-tl-playhead {
+  position: absolute;
+  top: 0;
+  bottom: -1px;
+  left: calc(3px + (100% - 6px) * var(--head, 0));
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(255, 70, 50, 0.7);
+  pointer-events: none;
+  transition: left 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.fn-tl-playhead::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -5px;
+  border: 6px solid transparent;
+  border-top: 7px solid var(--accent);
+  border-bottom: 0;
+}
+
+/* Thin strip under the bar on tablets and phones. */
+.fn-tl-mini {
+  display: none;
+}
+
+.fn-tl-track.is-mini {
+  height: 22px;
+  padding: 2px;
+  border-radius: 4px;
+}
+
+.fn-tl-track.is-mini .fn-tl-clip {
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.fn-tl-track.is-mini .fn-tl-clip::after {
+  display: none;
+}
+
+.fn-tl-track.is-mini .fn-tl-playhead::before {
+  left: -4px;
+  border-width: 5px;
+  border-top-width: 5px;
+}
+
+@media (max-width: 1180px) {
+  .fn-tl-tc {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .fn-tl {
+    display: none;
+  }
+
+  .fn-tl-mini {
+    display: block;
+    width: min(1240px, 100% - 48px);
+    margin: 0 auto;
+    padding-bottom: 10px;
+  }
+
+  .fn-nav.is-open .fn-tl-mini {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .fn-tl-mini {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fn-tl-playhead {
+    transition: none;
+  }
+
+  .fn-tl-tc i {
+    animation: none;
+  }
+}
