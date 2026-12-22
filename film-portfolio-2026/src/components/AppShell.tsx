@@ -5,7 +5,7 @@ import StickyNav from "@/components/StickyNav";
 import { resume } from "@/data/resume";
 import LenisProvider from "@/components/LenisProvider";
 import PageTransition from "@/components/PageTransition";
-import UltimateLavaBackground from "@/components/UltimateLavaBackground";
+import SpaceBackdrop from "@/components/SpaceBackdrop";
 import SiteFooter from "@/components/SiteFooter";
 
 type AppShellProps = {
@@ -15,7 +15,7 @@ type AppShellProps = {
 export default function AppShell({ children }: AppShellProps) {
   return (
     <LenisProvider>
-      <UltimateLavaBackground />
+      <SpaceBackdrop />
       <StickyNav brand={resume.name} />
       <div className="app-shell">
         <PageTransition>{children}</PageTransition>

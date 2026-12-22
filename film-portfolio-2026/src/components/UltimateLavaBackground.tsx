@@ -5,6 +5,7 @@ import React, { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import CosmicBackdrop from "./CosmicBackdrop";
+import FrameGovernor, { useRenderQuality } from "./FrameGovernor";
 
 const lavaVertex = /* glsl */ `
     varying vec2 vUv;
@@ -34,6 +35,9 @@ const lavaFragment = /* glsl */ `
       float vignette = distance(vUv, vec2(0.5));
       color *= (1.0 - vignette * 0.9);
       gl_FragColor = vec4(color, 0.3);
+      // Convert to screen colours. Does nothing while the bloom pass is on, which
+      // converts at its own end; without this line the scene goes almost black.
+      #include <colorspace_fragment>
     }
   `;
 
@@ -125,27 +129,34 @@ function LavaPlane() {
 
 export default function UltimateLavaBackground() {
   const mouse = useRef(new THREE.Vector2(0, 0));
+  const { level, dpr, fps, bloom, stepDown } = useRenderQuality();
 
   return (
     <div
       className="lava-bg"
+      data-space={level}
       onPointerMove={(event) => {
         mouse.current.x = (event.clientX / window.innerWidth) * 2 - 1;
         mouse.current.y = -(event.clientY / window.innerHeight) * 2 + 1;
       }}
     >
-      <Canvas camera={{ position: [0, 0, 2], fov: 45 }}>
-        <CosmicBackdrop mouse={mouse} />
+      <Canvas
+        camera={{ position: [0, 0, 2], fov: 45 }}
+        dpr={level < 2 ? [1, dpr] : dpr}
+        frameloop="demand"
+        gl={{ antialias: false }}
+      >
+        <FrameGovernor fps={fps} onSlow={stepDown} />
+        <CosmicBackdrop mouse={mouse} frozen={fps === 0} />
         <LavaPlane />
         <FlareParticles count={200} mouse={mouse} />
-        <EffectComposer enableNormalPass={false}>
-          <Bloom
-            luminanceThreshold={0.15}
-            mipmapBlur
-            intensity={1.1}
-            radius={0.3}
-          />
-        </EffectComposer>
+        {/* GOTCHA: the composer defaults to 8x multisampling, which costs a lot
+            and does nothing for shaders that have no polygon edges. */}
+        {bloom ? (
+          <EffectComposer enableNormalPass={false} multisampling={0}>
+            <Bloom luminanceThreshold={0.15} mipmapBlur intensity={1.1} radius={0.3} />
+          </EffectComposer>
+        ) : null}
       </Canvas>
     </div>
   );

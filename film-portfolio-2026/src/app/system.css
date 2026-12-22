@@ -1533,3 +1533,21 @@ h3 em,
   .fn-brand { gap: 8px; font-size: 11.5px; letter-spacing: 0.08em; }
   .fn-cta:not(.is-wide) { padding: 0 12px; }
 }
+
+/* --- Low-end devices -------------------------------------------------------
+   Set by FrameGovernor.tsx once the page can't hold its frame rate. Glass blurs
+   and moving grain repaint the whole screen every frame, so both go: the grain
+   stays but holds still, and the glass gets a solid tint. */
+html[data-low-fx] body::after {
+  animation: none;
+}
+
+html[data-low-fx] * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Without the bloom pass the space scene is dimmer, so it shows more strongly. */
+html[data-low-fx] .lava-bg {
+  opacity: 0.68;
+}

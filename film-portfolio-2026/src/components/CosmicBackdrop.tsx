@@ -304,6 +304,9 @@ ${constellationGlsl}
     float lum = max(col.r, max(col.g, col.b));
     float solid = max(hole, ship.y * 0.85);
     gl_FragColor = vec4(col * (1.0 - hole), clamp(lum * 1.3 + solid, 0.0, 1.0));
+    // Convert to screen colours. Does nothing while the bloom pass is on, which
+    // converts at its own end; without this line the scene goes almost black.
+    #include <colorspace_fragment>
   }
 `;
 
@@ -322,7 +325,14 @@ function stepCosmos(material: THREE.ShaderMaterial, time: number, aspect: number
   u.uMouse.value.lerp(mouse, 0.04);
 }
 
-export default function CosmicBackdrop({ mouse }: { mouse: React.MutableRefObject<THREE.Vector2> }) {
+export default function CosmicBackdrop({
+  mouse,
+  frozen = false,
+}: {
+  mouse: React.MutableRefObject<THREE.Vector2>;
+  /** Devices too slow to animate get the same still frame as reduced motion. */
+  frozen?: boolean;
+}) {
   const { size } = useThree();
   const still = useRef(false);
   const material = useMemo(
@@ -351,7 +361,7 @@ export default function CosmicBackdrop({ mouse }: { mouse: React.MutableRefObjec
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const end = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     // Reduced motion: a still frame a few seconds after a burst.
-    stepCosmos(material, still.current ? 9 : clock.getElapsedTime(), size.width / Math.max(1, size.height), end, mouse.current);
+    stepCosmos(material, frozen || still.current ? 9 : clock.getElapsedTime(), size.width / Math.max(1, size.height), end, mouse.current);
   });
 
   return (
