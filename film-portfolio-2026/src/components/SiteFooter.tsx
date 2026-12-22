@@ -49,6 +49,9 @@ export default function SiteFooter() {
               <a href="https://dev.kkvasan.ca" target="_blank" rel="noreferrer">
                 Dev portfolio
               </a>
+              <a href="https://kkvasan.ca" target="_blank" rel="noreferrer">
+                Link hub
+              </a>
             </div>
           </div>
           <div className="footer-col">

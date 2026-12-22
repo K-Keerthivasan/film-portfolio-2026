@@ -229,6 +229,45 @@ export default async function Home() {
             <ManagedPages pages={managedPages} />
           </section>
 
+          {/* The other sites: the developer portfolio, the link hub and K2. */}
+          <section className="section-block animate-in">
+            <div className="section-heading split">
+              <div>
+                <p className="eyebrow">Elsewhere</p>
+                <h2 className="section-title">
+                  The <em>code side.</em>
+                </h2>
+              </div>
+              <p className="section-note">
+                The websites, apps and builders live on my developer portfolio.
+                Every link is on my hub.
+              </p>
+            </div>
+            <div className="xsite">
+              <a href="https://dev.kkvasan.ca/" className="xsite-card is-dev">
+                <span className="xsite-tc">SC 05 · dev.kkvasan.ca</span>
+                <strong>Developer Portfolio</strong>
+                <span>
+                  Websites, UI/UX, apps and builders: Resume Forge, the WP and
+                  Shopify builders, and a gallery of 19 published themes.
+                </span>
+                <span className="xsite-go">Open the code &#8599;</span>
+              </a>
+              <a href="https://kkvasan.ca/" className="xsite-card">
+                <span className="xsite-tc">SC 06 · kkvasan.ca</span>
+                <strong>Link Hub</strong>
+                <span>Both portfolios, K2 Digital Media and every social in one place.</span>
+                <span className="xsite-go">All links &#8599;</span>
+              </a>
+              <a href="https://www.k2digitalmedia.ca/" className="xsite-card is-k2">
+                <span className="xsite-tc">SC 07 · k2digitalmedia.ca</span>
+                <strong>K2 Digital Media</strong>
+                <span>My studio for websites, branding and video. Projects are booked through it.</span>
+                <span className="xsite-go">Visit the studio &#8599;</span>
+              </a>
+            </div>
+          </section>
+
           <section className="cta-card animate-in">
             <div>
               <p className="cta-title">Work with me through K2 Digital Media.</p>

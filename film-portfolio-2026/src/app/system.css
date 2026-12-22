@@ -1382,3 +1382,78 @@ h3 em,
     animation: none;
   }
 }
+
+
+/* --- Home: links to the other sites --------------------------------------- */
+
+.xsite {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 14px;
+}
+
+.xsite-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 220px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--muted);
+  line-height: 1.55;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.xsite-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.xsite-card strong {
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.xsite-tc,
+.xsite-go {
+  font-family: var(--mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.xsite-go {
+  margin-top: auto;
+}
+
+/* The dev card borrows the dev site's teal so it reads as the sister site. */
+.xsite-card.is-dev {
+  border-color: rgba(31, 200, 216, 0.35);
+  background:
+    linear-gradient(rgba(31, 200, 216, 0.06) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgba(31, 200, 216, 0.06) 1px, transparent 1px) 0 0 / 20px 20px,
+    rgba(4, 10, 14, 0.9);
+}
+
+.xsite-card.is-dev .xsite-tc,
+.xsite-card.is-dev .xsite-go {
+  color: #3ee0ff;
+}
+
+.xsite-card.is-k2 .xsite-tc {
+  color: #42e2a0;
+}
+
+@media (max-width: 900px) {
+  .xsite {
+    grid-template-columns: 1fr;
+  }
+
+  .xsite-card {
+    min-height: 0;
+  }
+}
