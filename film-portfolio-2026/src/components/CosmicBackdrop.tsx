@@ -104,7 +104,7 @@ const fragment = /* glsl */ `
   }
 
 
-  // A spaceship: a sleek arrowhead with a lit cockpit, crossing the frame
+  // A spaceship: a saucer freighter with a lit cockpit pod, crossing the frame
   // every ~16 s with an engine glow and a long exhaust trail.
   // Returns (hull light, fill, engine/trail glow).
   vec3 spaceship(vec2 p) {
@@ -121,25 +121,40 @@ const fragment = /* glsl */ `
     vec2 fwd = normalize(b - a);
     vec2 side = vec2(-fwd.y, fwd.x);
     vec2 q = vec2(dot(p - pos, fwd), dot(p - pos, side));
-    float sc = 0.012 * min(uAspect, 1.0) + 0.006;
+    float sc = 0.03 * min(uAspect, 1.0) + 0.008;
 
     vec2 u = q / sc;
-    // Hull: a long arrowhead, nose at +x, with swept wings.
-    float hull = max(abs(u.y) - (1.0 - (u.x + 1.6) / 3.2) * 0.42, abs(u.x) - 1.6);
-    float wing = max(abs(u.y) - 0.15 - max(0.0, -u.x - 0.2) * 0.9, max(u.x - 0.4, -u.x - 1.6));
-    float d = min(hull, wing) * sc;
+    // Saucer freighter, seen from above, flying towards +x: a round disc
+    // hull, two forward mandibles with a slot between them, and a cockpit
+    // pod on a short tube off the right-hand side.
+    float disc = length(u) - 1.0;
+    float prong = max(abs(abs(u.y) - 0.34) - 0.17, abs(u.x - 1.05) - 0.5);
+    float slot = max(abs(u.y) - 0.17, abs(u.x - 1.1) - 0.6);   // gap between the prongs
+    float pod = length(u - vec2(0.72, -1.02)) - 0.2;
+    vec2 tq = u - vec2(0.42, -0.86);
+    float tube = max(abs(dot(tq, vec2(0.8, -0.6))) - 0.36, abs(dot(tq, vec2(0.6, 0.8))) - 0.1);
+    float d = min(min(max(disc, -slot), prong), min(pod, tube)) * sc;
     float fill = smoothstep(0.0012, -0.0012, d);
     float edge = smoothstep(0.0016, 0.0, abs(d)) * 0.8;
-    float cockpit = exp(-length(u - vec2(0.55, 0.0)) * 9.0) * 0.9;
-    // Engines at the tail, and the exhaust trail stretching behind.
-    float engine = exp(-length(u - vec2(-1.7, 0.0)) * 3.0);
+    // Hull panel lines: an inner ring, radial seams and a small dish.
+    float ru = length(u);
+    float ring = smoothstep(0.05, 0.0, abs(ru - 0.48)) * step(ru, 1.0);
+    float seams = smoothstep(0.035, 0.0, abs(fract(atan(u.y, u.x) / 6.2832 * 8.0) - 0.5) * ru * 2.0) * step(0.5, ru) * step(ru, 0.97);
+    float dish = smoothstep(0.03, 0.0, abs(length(u - vec2(-0.25, 0.55)) - 0.16));
+    float detail = (ring * 0.6 + seams * 0.35 + dish * 0.6) * fill;
+    float cockpit = exp(-length(u - vec2(0.8, -1.06)) * 14.0) * 1.2;
+    // A wide engine band along the back edge of the disc, and its exhaust.
+    float rear = smoothstep(-0.55, -0.95, u.x) * smoothstep(0.75, 0.55, abs(u.y));
+    float engine = rear * smoothstep(0.12, 0.0, abs(ru - 0.96)) * 1.6 + exp(-length(u - vec2(-1.05, 0.0)) * 2.2) * 0.6;
     float trail = 0.0;
-    if (u.x < -1.6) {
-      float back = -u.x - 1.6;
-      trail = exp(-abs(u.y) * (6.0 + back * 0.5)) * exp(-back * 0.06) * smoothstep(80.0, 0.0, back);
+    if (u.x < -0.95) {
+      float back = -u.x - 0.95;
+      trail = smoothstep(0.75 + back * 0.004, 0.0, abs(u.y)) * exp(-back * 0.08) * smoothstep(70.0, 0.0, back);
     }
-    float blink = step(0.5, fract(uTime * 1.3)) * exp(-length(u - vec2(-0.9, 0.95)) * 14.0);
-    return vec3(edge + cockpit + blink, fill, engine * 1.4 + trail * 0.6);
+    float blink = step(0.5, fract(uTime * 1.3)) * exp(-length(u - vec2(-0.6, -0.62)) * 16.0);
+    edge += detail;
+    cockpit += blink;
+    return vec3(edge + cockpit, fill, engine * 1.4 + trail * 0.5);
   }
 
   // Sparse twinkling stars.
