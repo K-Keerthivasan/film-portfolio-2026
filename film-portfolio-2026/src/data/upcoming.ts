@@ -68,6 +68,6 @@ export const upcoming: UpcomingItem[] = [
     meta: "K2 Digital Media · Web",
     blurb: "One link for every K2 service, social and contact route.",
     poster: "/work/k2-reel-end.webp",
-    href: "https://kkvasan.ca/k2",
+    href: "https://www.k2digitalmedia.ca/links",
   },
 ];

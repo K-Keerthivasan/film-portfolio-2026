@@ -45,7 +45,7 @@ export type ResumeData = {
  * Every "Contact" / "Hire" button on the site points here.
  */
 export const K2_CONTACT_URL = "https://www.k2digitalmedia.ca/contact";
-export const K2_LINKS_URL = "https://kkvasan.ca/k2";
+export const K2_LINKS_URL = "https://www.k2digitalmedia.ca/links";
 
 export const resume: ResumeData = {
   name: "KEERTHIVASAN",
