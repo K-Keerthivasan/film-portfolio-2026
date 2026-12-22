@@ -1457,3 +1457,79 @@ h3 em,
     min-height: 0;
   }
 }
+
+/* --- Navbar: link to the developer portfolio, styled as its terminal -------- */
+
+.fn-dev-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 32px;
+  padding: 0 12px 0 4px;
+  border: 1px solid rgba(31, 200, 216, 0.38);
+  border-radius: 8px;
+  background: rgba(4, 12, 16, 0.85);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #9fb3c2;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fn-dev-chip:hover,
+.fn-dev-chip:focus-visible {
+  border-color: #1fc8d8;
+  box-shadow: 0 0 18px rgba(31, 200, 216, 0.25);
+}
+
+.fn-dev-sigil {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  background: #1fc8d8;
+  color: #04121a;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: -0.04em;
+}
+
+.fn-dev-cmd b {
+  color: #1fc8d8;
+  font-weight: 700;
+}
+
+.fn-dev-caret {
+  display: inline-block;
+  width: 6px;
+  height: 12px;
+  margin-left: 3px;
+  vertical-align: -2px;
+  background: #1fc8d8;
+  animation: fnCaret 1.1s steps(1) infinite;
+}
+
+@keyframes fnCaret {
+  50% { opacity: 0; }
+}
+
+@media (max-width: 1180px) {
+  .fn-dev-cmd { display: none; }
+  .fn-dev-chip { padding: 0 3px; }
+}
+
+@media (max-width: 360px) {
+  .fn-dev-chip { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fn-dev-caret { animation: none; }
+}
+
+/* The dev chip adds one more item to the phone bar: tighten it to fit. */
+@media (max-width: 480px) {
+  .fn-nav-bar { gap: 10px; width: calc(100% - 28px); }
+  .fn-brand { gap: 8px; font-size: 11.5px; letter-spacing: 0.08em; }
+  .fn-cta:not(.is-wide) { padding: 0 12px; }
+}

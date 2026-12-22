@@ -136,6 +136,21 @@ export default function StickyNav({ brand }: StickyNavProps) {
           <span className="fn-brand-name">{brand}</span>
         </Link>
 
+        {/* The developer portfolio, as a terminal command in the dev site's teal. */}
+        <a
+          className="fn-dev-chip"
+          href="https://dev.kkvasan.ca/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Developer portfolio, dev.kkvasan.ca"
+        >
+          <span className="fn-dev-sigil" aria-hidden="true">&gt;_</span>
+          <span className="fn-dev-cmd" aria-hidden="true">
+            cd <b>dev</b>
+            <i className="fn-dev-caret" />
+          </span>
+        </a>
+
         <div className="fn-tl">
           <div className="fn-tl-transport">
             <button
