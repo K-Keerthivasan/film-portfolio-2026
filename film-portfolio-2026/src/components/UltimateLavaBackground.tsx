@@ -4,6 +4,7 @@ import * as THREE from "three";
 import React, { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
+import CosmicBackdrop from "./CosmicBackdrop";
 
 const lavaVertex = /* glsl */ `
     varying vec2 vUv;
@@ -134,6 +135,7 @@ export default function UltimateLavaBackground() {
       }}
     >
       <Canvas camera={{ position: [0, 0, 2], fov: 45 }}>
+        <CosmicBackdrop mouse={mouse} />
         <LavaPlane />
         <FlareParticles count={200} mouse={mouse} />
         <EffectComposer enableNormalPass={false}>
