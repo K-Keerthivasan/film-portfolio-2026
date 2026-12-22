@@ -103,35 +103,16 @@ const fragment = /* glsl */ `
     return smoothstep(0.0022, 0.0, d) * dash * ends * drawn + tip;
   }
 
-  mat2 rot2(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
-
-  // An asteroid: a lumpy rock, slowly tumbling. Returns (rim light, fill).
-  // The rim is lit from lightDir, so the rocks catch the supernova's glow.
-  vec2 asteroid(vec2 p, vec2 c, float size, float seed, vec2 lightDir) {
-    vec2 q = p - c;
-    if (length(q) > size * 1.6) return vec2(0.0);
-    q = rot2(uTime * (0.08 + seed * 0.12) + seed * 6.0) * q;
-    float a = atan(q.y, q.x);
-    float lump = noise(vec2(a * 1.6 + seed * 9.0, seed)) * 0.35 + noise(vec2(a * 4.0, seed * 3.0)) * 0.12;
-    float d = length(q) - size * (0.8 + lump);
-    float fill = smoothstep(0.0015, -0.0015, d);
-    vec2 n = normalize(rot2(-(uTime * (0.08 + seed * 0.12) + seed * 6.0)) * q + 1e-5);
-    float lit = clamp(dot(n, lightDir), 0.0, 1.0);
-    float rim = smoothstep(size * 0.35, 0.0, -d) * fill * (0.15 + lit * 0.85);
-    // Craters: darker speckles inside.
-    float crater = step(0.72, noise(q * 90.0 / size * 0.05 + seed * 4.0)) * fill * 0.4;
-    return vec2(max(rim - crater * 0.3, 0.0), fill);
-  }
 
   // A spaceship: a sleek arrowhead with a lit cockpit, crossing the frame
-  // every ~40 s with an engine glow and a long exhaust trail.
+  // every ~16 s with an engine glow and a long exhaust trail.
   // Returns (hull light, fill, engine/trail glow).
   vec3 spaceship(vec2 p) {
-    float cycle = 40.0;
-    float t = mod(uTime + 14.0, cycle);
+    float cycle = 16.0;
+    float t = mod(uTime + 4.0, cycle);
     float k = t / 11.0;                                // 11 s crossing
     if (k > 1.0) return vec3(0.0);
-    float lane = floor((uTime + 14.0) / cycle);
+    float lane = floor((uTime + 4.0) / cycle);
     float dir = mod(lane, 2.0) < 1.0 ? 1.0 : -1.0;
     float w = 0.5 * uAspect + 0.25;
     vec2 a = vec2(-w * dir, -0.05 + hash(vec2(lane, 1.0)) * 0.3);
@@ -295,26 +276,6 @@ ${constellationGlsl}
     vec2 hs = p - (bc + vec2(-R * 2.6, 0.0));
     col += vec3(1.0, 0.5, 0.25) * exp(-abs(hs.y) * 520.0) * exp(-abs(hs.x) * 3.2) * 0.35 * (0.6 + uEnd);
 
-    // --- Asteroids, drifting across slowly, rim-lit by the supernova --------
-    float rockFill = 0.0;
-    for (int i = 0; i < 6; i++) {
-      float fi = float(i);
-      float seed = hash(vec2(fi, 4.2));
-      float size = (0.008 + seed * 0.022) * fit;
-      float span = uAspect + 0.4;
-      vec2 base = vec2(hash(vec2(fi, 1.7)) * span - span * 0.5, hash(vec2(fi, 9.1)) * 0.9 - 0.45);
-      vec2 vel = vec2(0.004 + seed * 0.006, (hash(vec2(fi, 3.3)) - 0.5) * 0.003);
-      vec2 c = base + vel * uTime;
-      c.x = mod(c.x + span * 0.5, span) - span * 0.5;
-      c.y = mod(c.y + 0.5, 1.0) - 0.5;
-      c += par * (1.2 + seed);                        // nearer rocks move more
-      vec2 light = normalize(sc - c);
-      vec2 rk = asteroid(p, c, size, seed, light);
-      col *= 1.0 - rk.y * 0.92;
-      col += vec3(1.0, 0.62, 0.42) * rk.x * (0.6 + burst * 1.5);
-      rockFill = max(rockFill, rk.y);
-    }
-
     // --- Spaceship ------------------------------------------------------------
     vec3 ship = spaceship(p);
     col *= 1.0 - ship.y * 0.9;
@@ -326,7 +287,7 @@ ${constellationGlsl}
     col *= 0.85 * mix(0.55, 1.0, vig);
 
     float lum = max(col.r, max(col.g, col.b));
-    float solid = max(hole, max(rockFill * 0.85, ship.y * 0.85));
+    float solid = max(hole, ship.y * 0.85);
     gl_FragColor = vec4(col * (1.0 - hole), clamp(lum * 1.3 + solid, 0.0, 1.0));
   }
 `;
