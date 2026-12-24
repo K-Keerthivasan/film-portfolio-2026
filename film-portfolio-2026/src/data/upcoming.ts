@@ -27,7 +27,7 @@ export const upcoming: UpcomingItem[] = [
     meta: "JKR Studio · PC game",
     blurb: "A 1950s detective horror game. The town and police work are playable; the story comes next.",
     poster: "/work/occult-cover-noir.webp",
-    href: "https://jkr-studio-webpage.vercel.app/",
+    href: "https://jkr-studio-webpage.vercel.app/occult",
   },
   {
     slug: "jkr-gta-vi-clips",

@@ -507,7 +507,7 @@ export const projectSeed: Project[] = [
     client: "JKR Studio",
     year: "2026",
     status: "In Development",
-    href: "https://jkr-studio-webpage.vercel.app/",
+    href: "https://jkr-studio-webpage.vercel.app/occult",
     coverUrl: "/work/occult-cover-detective.webp",
     media: [
       image("/work/occult-cover-detective.webp", "Occult key art, detective cover"),
