@@ -21,6 +21,15 @@ export type UpcomingItem = {
 
 export const upcoming: UpcomingItem[] = [
   {
+    slug: "occult",
+    title: "Occult",
+    status: "In pre-alpha",
+    meta: "JKR Studio · PC game",
+    blurb: "A 1950s detective horror game. The town and police work are playable; the story comes next.",
+    poster: "/work/occult-cover-noir.webp",
+    href: "https://jkr-studio-webpage.vercel.app/",
+  },
+  {
     slug: "jkr-gta-vi-clips",
     title: "GTA VI Clip Series",
     status: "Posting daily",
